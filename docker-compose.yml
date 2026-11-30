@@ -1,0 +1,32 @@
+services:
+  mysql:
+    image: mysql:8.0
+    container_name: evo-mysql
+    restart: unless-stopped
+    environment:
+      MYSQL_DATABASE: evo
+      MYSQL_USER: evo
+      MYSQL_PASSWORD: evo
+      MYSQL_ROOT_PASSWORD: root
+    ports:
+      - "3307:3306"
+    volumes:
+      - evo_mysql_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "127.0.0.1", "-uroot", "-proot"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  mongo:
+    image: mongo:7
+    container_name: evo-mongo
+    restart: unless-stopped
+    ports:
+      - "27017:27017"
+    volumes:
+      - evo_mongo_data:/data/db
+
+volumes:
+  evo_mysql_data:
+  evo_mongo_data:

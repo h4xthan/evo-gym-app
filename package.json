@@ -1,0 +1,24 @@
+{
+  "name": "evo",
+  "private": true,
+  "version": "1.0.0",
+  "description": "EVO · Evoluciona a tu ritmo — PWA de seguimiento de entrenamientos con detección de abandono",
+  "workspaces": [
+    "client",
+    "server"
+  ],
+  "scripts": {
+    "dev": "concurrently -n server,client -c green,cyan \"npm run dev -w server\" \"npm run dev -w client\"",
+    "dev:https": "EVO_HTTPS=1 npm run dev",
+    "build": "npm run build -w client",
+    "start": "npm run start -w server",
+    "seed": "npm run seed -w server",
+    "icons": "node scripts/generate-icons.mjs",
+    "backup:tidb": "npm run backup:tidb -w server",
+    "backup:mongo": "npm run backup:mongo -w server",
+    "probar:fallos": "node server/scripts/probar-fallos.mjs"
+  },
+  "devDependencies": {
+    "concurrently": "^9.0.1"
+  }
+}

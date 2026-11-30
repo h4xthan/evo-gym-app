@@ -1,0 +1,39 @@
+services:
+  - type: web
+    name: evo-gym-app
+    env: node
+    plan: free
+    buildCommand: npm ci && npm run build
+    startCommand: npm start
+    healthCheckPath: /health
+    envVars:
+      - key: NODE_VERSION
+        value: '20'
+      - key: NODE_ENV
+        value: production
+      - key: PORT
+        value: '10000'
+      - key: TIDB_PORT
+        value: '4000'
+      - key: TIDB_DB
+        value: evo
+      - key: TIDB_SSL
+        value: 'true'
+      - key: MONGO_DB
+        value: evo
+      - key: CRON_RIESGO
+        value: 0 6 * * *
+      - key: EVO_DEMO_FALLOS
+        value: 'true'
+      - key: TIDB_HOST
+        sync: false
+      - key: TIDB_USER
+        sync: false
+      - key: TIDB_PASSWORD
+        sync: false
+      - key: MONGO_URI
+        sync: false
+      - key: JWT_SECRET
+        sync: false
+      - key: CORS_ORIGIN
+        sync: false
