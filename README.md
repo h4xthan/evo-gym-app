@@ -94,7 +94,7 @@ EVO_DEMO_FALLOS=true
 
 ### Despliegue en Render
 
-El repo incluye `render.yaml` con un único **Web Service** en la raíz: Render ejecuta `npm ci && npm run build` y luego `npm start`; Express sirve el cliente compilado y la API en el mismo dominio HTTPS.
+El repo incluye `render.yaml` con un único **Web Service** en la raíz: Render ejecuta `npm ci --include=dev && npm run build` y luego `npm start`; Express sirve el cliente compilado y la API en el mismo dominio HTTPS. El flag `--include=dev` es necesario porque `NODE_ENV=production` hace que `npm ci` omita `vite` y el resto de dependencias de build.
 
 1. Sube a GitHub todo el proyecto excepto `.env`, `node_modules/`, `dist/` y `backups/` (`.gitignore` ya los excluye).
 2. En Render: **New → Blueprint → Select repository → rama `main`**. El nombre del servicio será `evo-gym-app`.
