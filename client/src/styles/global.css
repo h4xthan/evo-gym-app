@@ -2128,33 +2128,40 @@ textarea.input {
   margin: 0 auto;
 }
 
-.cuerpo-base {
+.cuerpo-silueta path {
+  fill: #151515;
+  stroke: #303030;
+  stroke-width: 1;
+}
+
+.cuerpo-silueta .cuerpo-detalle {
   fill: none;
-  stroke: #2a2a2a;
-  stroke-width: 11;
-  stroke-linecap: round;
+  stroke: #3a3a3a;
+  stroke-width: 0.8;
 }
 
 .cuerpo-zona {
   cursor: pointer;
 }
 
-.cuerpo-zona ellipse {
-  stroke: var(--evo-white);
-  stroke-width: 1.5;
+.cuerpo-zona path {
+  stroke: #3a3a3a;
+  stroke-width: 0.8;
   transition: opacity 0.15s ease;
 }
 
-.cuerpo-zona:hover ellipse,
-.cuerpo-zona:focus-visible ellipse {
-  opacity: 0.75;
+.cuerpo-zona:hover path,
+.cuerpo-zona:focus-visible path {
+  opacity: 0.72;
 }
 
-.cuerpo-zona text {
-  fill: var(--evo-black);
-  font-size: 9px;
-  font-weight: 800;
-  pointer-events: none;
+.cuerpo-zona:focus-visible {
+  outline: none;
+}
+
+.cuerpo-zona:focus-visible path {
+  stroke: var(--evo-green);
+  stroke-width: 1.4;
 }
 
 .cuerpo-marcas {

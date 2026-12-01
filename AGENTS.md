@@ -265,4 +265,7 @@ Plan acordado con el usuario: trabajar en etapas y **pausar al final de cada una
   - **Causa corregida:** el banner aparecía al cargar porque una consulta fallida de `/health` ponía `health = { tidb:false, mongodb:false }` y quedaba pegada aunque la API funcionara.
   - Verificado: `/health` de Render responde `{"tidb":true,"mongodb":true,"status":"ok"}`; con datos sanos el banner no debe renderizarse; con caída controlada TiDB/MongoDB el banner sí aparece por los booleanos explícitos del health/API.
 
+- [x] **Ajuste posterior · mapa corporal anatómico.** *(completada: `GuiaCorporal.jsx` reemplaza círculos y líneas por silueta humana y formas musculares en SVG con frente/espalda, simetría por espejo y zonas clicables; `recomendaciones.js` guarda cada músculo como `path` en vez de elipses; `npm run build` OK)*
+  - **Decisión del usuario:** quiere que los "muñecos" se vean como musculatura humana real, no como bolitas; se conservan las 12 zonas, sensaciones e intensidad 0–10.
+
 **Siguiente acción:** hacer commit/push de este ajuste y aceptar la nueva versión de la PWA en el celular; no hay credenciales en el repositorio.

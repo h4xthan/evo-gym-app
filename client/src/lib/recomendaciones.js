@@ -9,69 +9,87 @@ export const ZONAS_CUERPO = [
     id: 'trapecio',
     nombre: 'Trapecio',
     vistas: {
-      frente: [[100, 55, 20, 8]],
-      espalda: [[100, 57, 24, 10]],
+      frente: ['M98 48 C91 52 83 56 74 61 C81 66 89 68 95 65 C98 59 99 53 99 48 Z'],
+      espalda: ['M98 47 C89 51 79 56 71 63 C80 69 89 71 95 67 C98 60 99 53 99 47 Z'],
     },
   },
   {
     id: 'hombros',
     nombre: 'Hombros',
     vistas: {
-      frente: [[66, 70, 12, 10], [134, 70, 12, 10]],
-      espalda: [[66, 70, 12, 10], [134, 70, 12, 10]],
+      frente: ['M74 61 C64 62 57 69 56 79 C57 87 62 91 68 88 C71 80 73 70 77 64 Z'],
+      espalda: ['M73 61 C63 63 57 70 57 80 C58 87 63 91 68 88 C71 80 73 70 76 64 Z'],
     },
   },
   {
     id: 'pecho',
     nombre: 'Pecho',
-    vistas: { frente: [[84, 86, 16, 13], [116, 86, 16, 13]] },
+    vistas: {
+      frente: ['M99 66 C90 65 80 69 74 76 C73 86 78 96 87 101 C93 103 98 99 100 94 Z'],
+    },
   },
   {
     id: 'dorsal',
     nombre: 'Dorsal',
-    vistas: { espalda: [[82, 100, 16, 22], [118, 100, 16, 22]] },
+    vistas: {
+      espalda: ['M99 67 C90 68 81 74 76 84 C73 97 77 112 85 125 C92 121 97 109 100 96 Z'],
+    },
   },
   {
     id: 'biceps',
     nombre: 'Bíceps',
-    vistas: { frente: [[57, 108, 8, 17], [143, 108, 8, 17]] },
+    vistas: {
+      frente: ['M62 88 C56 96 55 108 58 119 C62 123 67 121 69 115 C70 105 68 95 66 88 Z'],
+    },
   },
   {
     id: 'triceps',
     nombre: 'Tríceps',
-    vistas: { espalda: [[57, 108, 8, 17], [143, 108, 8, 17]] },
+    vistas: {
+      espalda: ['M62 88 C56 96 55 108 58 119 C62 123 67 121 69 115 C70 105 68 95 66 88 Z'],
+    },
   },
   {
     id: 'abdomen',
     nombre: 'Abdomen',
-    vistas: { frente: [[100, 118, 19, 20]] },
+    vistas: {
+      frente: ['M99 101 C93 103 87 103 84 108 C83 119 85 131 89 139 C94 143 98 142 100 138 Z'],
+    },
   },
   {
     id: 'lumbar',
     nombre: 'Zona lumbar',
-    vistas: { espalda: [[100, 119, 19, 16]] },
+    vistas: {
+      espalda: ['M99 116 C93 117 87 118 84 122 C84 131 87 139 91 144 C96 146 99 145 100 141 Z'],
+    },
   },
   {
     id: 'gluteos',
     nombre: 'Glúteos',
-    vistas: { espalda: [[84, 154, 16, 13], [116, 154, 16, 13]] },
+    vistas: {
+      espalda: ['M84 146 C78 151 77 161 82 168 C88 172 95 170 98 163 C98 156 93 149 87 146 Z'],
+    },
   },
   {
     id: 'cuadriceps',
     nombre: 'Cuádriceps',
-    vistas: { frente: [[84, 170, 14, 25], [116, 170, 14, 25]] },
+    vistas: {
+      frente: ['M84 151 C79 164 79 181 83 197 C86 208 91 214 97 212 C99 196 98 178 96 156 C92 151 88 149 84 151 Z'],
+    },
   },
   {
     id: 'isquiotibiales',
     nombre: 'Isquiotibiales',
-    vistas: { espalda: [[84, 176, 14, 24], [116, 176, 14, 24]] },
+    vistas: {
+      espalda: ['M82 170 C78 183 79 199 83 211 C87 217 93 216 97 210 C99 195 98 179 95 170 C90 167 85 167 82 170 Z'],
+    },
   },
   {
     id: 'gemelos',
     nombre: 'Gemelos',
     vistas: {
-      frente: [[84, 233, 10, 18], [116, 233, 10, 18]],
-      espalda: [[84, 233, 10, 18], [116, 233, 10, 18]],
+      frente: ['M84 219 C82 232 83 247 87 264 C90 269 95 268 97 262 C98 246 97 231 95 219 C90 216 86 216 84 219 Z'],
+      espalda: ['M84 219 C82 233 84 249 88 266 C91 270 95 269 97 263 C98 247 97 232 95 219 C90 216 86 216 84 219 Z'],
     },
   },
 ];

@@ -9,11 +9,80 @@ import {
   nombreZona,
 } from '../lib/recomendaciones.js';
 
+const ESPEJO = 'translate(200 0) scale(-1 1)';
+
+const CABEZA = 'M100 7 C108 7 113 13 113 22 C113 31 108 38 100 38 C92 38 87 31 87 22 C87 13 92 7 100 7 Z';
+const CUELLO = 'M93 36 L107 36 L110 51 L90 51 Z';
+const TORSO =
+  'M100 49 C84 49 70 56 65 69 C62 82 66 101 73 115 C75 129 79 141 84 151 C90 156 110 156 116 151 C121 141 125 129 127 115 C134 101 138 82 135 69 C130 56 116 49 100 49 Z';
+const BRAZO =
+  'M65 68 C55 70 49 80 50 94 C51 107 54 120 57 132 C58 141 61 149 65 153 L70 149 C67 136 66 123 65 109 C64 95 66 81 72 72 Z';
+const PIERNA =
+  'M84 151 C78 165 78 183 82 202 C85 216 87 230 86 245 C85 258 83 271 86 280 L98 280 C99 267 98 254 99 241 C100 226 99 211 98 196 C97 178 97 163 100 151 C94 156 89 156 84 151 Z';
+
+const DETALLES = {
+  frente: [
+    'M100 66 L100 139',
+    'M100 66 C92 64 84 66 77 71',
+    'M77 71 C73 82 75 94 82 103',
+    'M84 109 C91 112 96 112 100 109',
+    'M85 121 C91 124 96 124 100 121',
+    'M87 133 C92 136 96 136 100 133',
+  ],
+  espalda: [
+    'M100 66 L100 143',
+    'M96 72 C88 76 82 84 80 94',
+    'M80 94 C84 106 89 116 94 123',
+    'M87 131 C92 134 96 134 100 131',
+  ],
+};
+
 function colorDe(valores = {}) {
   const entries = Object.entries(valores);
   if (!entries.length) return null;
   const [sensacion] = entries.sort((a, b) => Number(b[1]) - Number(a[1]))[0];
   return SENSACIONES.find((s) => s.id === sensacion)?.color || '#AFFA01';
+}
+
+function Silueta({ vista }) {
+  return (
+    <g className="cuerpo-silueta">
+      <path d={CABEZA} />
+      <path d={CUELLO} />
+      <path d={TORSO} />
+      <path d={BRAZO} />
+      <path d={BRAZO} transform={ESPEJO} />
+      <path d={PIERNA} />
+      <path d={PIERNA} transform={ESPEJO} />
+      {DETALLES[vista].map((d) => (
+        <path key={d} className="cuerpo-detalle" d={d} />
+      ))}
+      {DETALLES[vista].map((d) => (
+        <path key={`${d}-espejo`} className="cuerpo-detalle" d={d} transform={ESPEJO} />
+      ))}
+    </g>
+  );
+}
+
+function Zona({ d, color, etiqueta, onSelect }) {
+  return (
+    <g
+      className="cuerpo-zona"
+      role="button"
+      tabIndex={0}
+      aria-label={etiqueta}
+      onClick={onSelect}
+      onKeyDown={(e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          onSelect();
+        }
+      }}
+    >
+      <path d={d} fill={color} />
+      <path d={d} transform={ESPEJO} fill={color} />
+    </g>
+  );
 }
 
 export default function GuiaCorporal({ ejercicio, ficha }) {
@@ -98,44 +167,18 @@ export default function GuiaCorporal({ ejercicio, ficha }) {
         </div>
 
         <div className="cuerpo-map mt-12">
-          <svg viewBox="0 0 200 300" role="img" aria-label={`Mapa corporal de ${vista}`}>
-            <circle className="cuerpo-base" cx="100" cy="26" r="13" />
-            <line className="cuerpo-base" x1="100" y1="42" x2="100" y2="142" />
-            <line className="cuerpo-base" x1="66" y1="64" x2="52" y2="128" />
-            <line className="cuerpo-base" x1="134" y1="64" x2="148" y2="128" />
-            <line className="cuerpo-base" x1="100" y1="142" x2="78" y2="224" />
-            <line className="cuerpo-base" x1="100" y1="142" x2="122" y2="224" />
-            <line className="cuerpo-base" x1="78" y1="224" x2="76" y2="270" />
-            <line className="cuerpo-base" x1="122" y1="224" x2="124" y2="270" />
-
+          <svg viewBox="0 0 200 290" role="img" aria-label={`Mapa corporal de ${vista}`}>
+            <Silueta vista={vista} />
             {ZONAS_CUERPO.filter((z) => z.vistas[vista]).map((zona) => {
-              const color = colorDe(selecciones[zona.id]) || '#1C1C1C';
-              return zona.vistas[vista].map(([cx, cy, rx, ry], i) => (
-                <g
+              const color = colorDe(selecciones[zona.id]) || '#242424';
+              return zona.vistas[vista].map((d, i) => (
+                <Zona
                   key={`${zona.id}-${i}`}
-                  className="cuerpo-zona"
-                  role="button"
-                  tabIndex={0}
-                  aria-label={`${zona.nombre}: marcar ${sensacion}`}
-                  onClick={() => alternar(zona.id)}
-                  onKeyDown={(e) => {
-                    if (e.key === 'Enter' || e.key === ' ') {
-                      e.preventDefault();
-                      alternar(zona.id);
-                    }
-                  }}
-                >
-                  <ellipse cx={cx} cy={cy} rx={rx} ry={ry} fill={color} />
-                  {color !== '#1C1C1C' && (
-                    <text x={cx} y={cy + 3} textAnchor="middle">
-                      {selecciones[zona.id][
-                        Object.entries(selecciones[zona.id]).sort(
-                          (a, b) => Number(b[1]) - Number(a[1]),
-                        )[0][0]
-                      ]}
-                    </text>
-                  )}
-                </g>
+                  d={d}
+                  color={color}
+                  etiqueta={`${zona.nombre}: marcar ${sensacion}`}
+                  onSelect={() => alternar(zona.id)}
+                />
               ));
             })}
           </svg>
