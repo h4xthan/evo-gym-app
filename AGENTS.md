@@ -261,4 +261,8 @@ Plan acordado con el usuario: trabajar en etapas y **pausar al final de cada una
   - Advertencia aplicada: el seed es destructivo y reinicia usuarios, sesiones, riesgo, premium y fallos controlados; por eso la bandera por defecto es `false` y sólo `render.yaml` la activa.
   - Verificado en local: arranque con `EVO_AUTO_SEED=true` mostró `Seed completado` antes de `EVO API escuchando`, `/health` = `tidb:true, mongodb:true`, login Alex → `premium:true`; `npm run seed` directo sigue funcionando tras el refactor.
 
-**Siguiente acción:** hacer commit/push de este ajuste para que Render automaticen el seed; después verificar `/health` y probar la PWA/análisis de técnica por HTTPS; no hay credenciales en el repositorio.
+- [x] **Ajuste posterior · banner de base de datos sólo con fallo real.** *(completada: `consultarSalud` ya no marca TiDB y MongoDB como caídos cuando falla el `fetch` de `/health`; usa `/health?ts=...`, ignora respuestas no OK y sólo deriva `servicioCaido`/`mongoCaido` de booleanos explícitos; un error `evo:db-caida` de TiDB ya no activa el estado degradado de MongoDB; al recibir `/health` sano se limpian `degradado` y `baseCaida`; `npm run build` OK)*
+  - **Causa corregida:** el banner aparecía al cargar porque una consulta fallida de `/health` ponía `health = { tidb:false, mongodb:false }` y quedaba pegada aunque la API funcionara.
+  - Verificado: `/health` de Render responde `{"tidb":true,"mongodb":true,"status":"ok"}`; con datos sanos el banner no debe renderizarse; con caída controlada TiDB/MongoDB el banner sí aparece por los booleanos explícitos del health/API.
+
+**Siguiente acción:** hacer commit/push de este ajuste y aceptar la nueva versión de la PWA en el celular; no hay credenciales en el repositorio.

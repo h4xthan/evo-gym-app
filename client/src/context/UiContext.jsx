@@ -22,19 +22,18 @@ export function UiProvider({ children }) {
 
   const consultarSalud = useCallback(async () => {
     try {
-      const res = await fetch('/health', { cache: 'no-store' });
+      const res = await fetch(`/health?ts=${Date.now()}`, { cache: 'no-store' });
+      if (!res.ok) return;
       const data = await res.json();
-      setHealth({ tidb: data.tidb, mongodb: data.mongodb });
-      if (data.tidb && data.mongodb) {
-        setDegradado(false);
-        setBaseCaida(null);
-      } else if (data.tidb === false) {
-        setBaseCaida('tidb');
-      } else if (data.mongodb === false) {
-        setBaseCaida('mongodb');
-      }
+      const tidb = typeof data.tidb === 'boolean' ? data.tidb : null;
+      const mongodb = typeof data.mongodb === 'boolean' ? data.mongodb : null;
+      setHealth({ tidb, mongodb });
+      setBaseCaida(null);
+      setDegradado(mongodb === false);
+      if (tidb === false) setBaseCaida('tidb');
+      else if (mongodb === false) setBaseCaida('mongodb');
     } catch {
-      setHealth({ tidb: false, mongodb: false });
+      return;
     }
   }, []);
 
@@ -54,7 +53,7 @@ export function UiProvider({ children }) {
       const base = e.detail?.base;
       if (base !== 'tidb' && base !== 'mongodb') return;
       setBaseCaida(base);
-      setDegradado(true);
+      setDegradado(base === 'mongodb');
       mostrarAviso(`No pudimos conectar con ${base === 'tidb' ? 'TiDB' : 'MongoDB'}.`, 'error');
       setTimeout(consultarSalud, 150);
     };
