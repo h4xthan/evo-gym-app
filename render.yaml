@@ -25,6 +25,8 @@ services:
         value: 0 6 * * *
       - key: EVO_DEMO_FALLOS
         value: 'true'
+      - key: EVO_AUTO_SEED
+        value: 'true'
       - key: TIDB_HOST
         sync: false
       - key: TIDB_USER

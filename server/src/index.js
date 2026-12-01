@@ -9,6 +9,7 @@ import { connectMongo, mongoUp, startMongoRetry } from './db/mongo.js';
 import { ensureMongoIndexes } from './db/models.js';
 import { asyncHandler, errorHandler } from './middleware/errors.js';
 import { programarRiesgoDiario } from './jobs/riesgo.js';
+import { ejecutarSeed } from '../scripts/seed.js';
 
 import authRoutes, { loginHandler } from './routes/auth.js';
 import perfilRoutes from './routes/perfil.js';
@@ -78,6 +79,13 @@ if (fs.existsSync(path.join(clientDist, 'index.html'))) {
 app.use(errorHandler);
 
 async function arrancar() {
+  if (config.autoSeed) {
+    try {
+      await ejecutarSeed({ cerrar: false });
+    } catch (err) {
+      console.error('[Seed automático] falló; la API continuará con los datos existentes:', err.message);
+    }
+  }
   const tidbListo = await initTiDB();
   if (!tidbListo) {
     console.warn('[TiDB] no disponible al arrancar; reintentando cada 10 s');

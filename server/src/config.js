@@ -51,6 +51,7 @@ export const config = {
   corsOrigin,
   cronRiesgo: process.env.CRON_RIESGO || '0 6 * * *',
   demoFallos: String(process.env.EVO_DEMO_FALLOS || 'false') === 'true',
+  autoSeed: String(process.env.EVO_AUTO_SEED || 'false') === 'true',
   tidb: {
     host: tidbHost,
     port: Number(process.env.TIDB_PORT || 3306),

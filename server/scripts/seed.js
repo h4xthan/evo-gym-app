@@ -1,5 +1,6 @@
 import bcrypt from 'bcrypt';
 import { v4 as uuid } from 'uuid';
+import { pathToFileURL } from 'node:url';
 import { initTiDB, tidbQuery, tidbExecute, closeTiDB } from '../src/db/tidb.js';
 import { connectMongo, mongoose, mongoUp } from '../src/db/mongo.js';
 import {
@@ -228,12 +229,11 @@ async function crearSesion({
   }
 }
 
-async function main() {
+export async function ejecutarSeed({ cerrar = true } = {}) {
   console.log('Iniciando seed de EVO…');
   const tidbOk = await initTiDB({ schema: true });
   if (!tidbOk) {
-    console.error('No se pudo conectar a TiDB/MySQL. Revisa tu .env o docker-compose.');
-    process.exit(1);
+    throw new Error('No se pudo conectar a TiDB/MySQL. Revisa tu .env o docker-compose.');
   }
   await connectMongo();
   if (!mongoUp()) {
@@ -531,14 +531,18 @@ async function main() {
   console.log('  sofia@evo.app / Demo1234!  (Ausente)');
   console.log('  ana@evo.app   / Demo1234!  (Compañera)\n');
 
-  await closeTiDB();
-  await mongoose.disconnect().catch(() => {});
-  process.exit(0);
+  if (cerrar) {
+    await closeTiDB();
+    await mongoose.disconnect().catch(() => {});
+  }
+  return true;
 }
 
-main().catch(async (err) => {
-  console.error('Seed falló:', err);
-  await closeTiDB().catch(() => {});
-  await mongoose.disconnect().catch(() => {});
-  process.exit(1);
-});
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
+  ejecutarSeed().catch(async (err) => {
+    console.error('Seed falló:', err);
+    await closeTiDB().catch(() => {});
+    await mongoose.disconnect().catch(() => {});
+    process.exit(1);
+  });
+}

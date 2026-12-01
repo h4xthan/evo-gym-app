@@ -88,9 +88,10 @@ MONGO_URI=mongodb+srv://usuario:password@cluster....mongodb.net/evo?retryWrites=
 JWT_SECRET=secreto-largo-y-aleatorio
 CORS_ORIGIN=https://tu-dominio-real
 EVO_DEMO_FALLOS=true
+EVO_AUTO_SEED=false
 ```
 
-`EVO_DEMO_FALLOS=true` habilita el panel de caídas controladas. Sin esa variable, los botones no aparecen.
+`EVO_DEMO_FALLOS=true` habilita el panel de caídas controladas. Sin esa variable, los botones no aparecen. `EVO_AUTO_SEED=true` ejecuta el seed destructivo cada vez que arranca el proceso; úsalo sólo en la demo de Render porque reinicia usuarios, sesiones, risk y fallos controlados.
 
 ### Despliegue en Render
 
@@ -101,8 +102,9 @@ El repo incluye `render.yaml` con un único **Web Service** en la raíz: Render 
 3. Completa las variables marcadas para ingreso manual: `TIDB_HOST`, `TIDB_USER`, `TIDB_PASSWORD`, `MONGO_URI`, `JWT_SECRET` y `CORS_ORIGIN` con la URL exacta que te dé Render (`https://evo-gym-app.onrender.com`, o tu dominio personalizado).
 4. En TiDB Cloud y MongoDB Atlas abre el acceso desde Render. Para una demo académica puedes usar `0.0.0.0/0` temporalmente en Atlas; restringe después.
 5. Espera a que `https://<tu-url>/health` responda con `{"tidb":true,"mongodb":true,"status":"ok"}`.
-6. Carga los datos demo **antes de invitar al profesor**: ejecuta `npm run seed` en local exportando las mismas variables cloud. Es destructivo; sólo hazlo sobre una base de demostración.
-7. Prueba login con `alex@evo.app` / `Demo1234!`, instala la PWA, abre `/tecnica` con cámara y activa el panel de 5 toques en Perfil.
+6. `render.yaml` incluye `EVO_AUTO_SEED=true`, así que cada arranque ejecuta el seed automáticamente contra esas mismas nubes. Si prefieres hacerlo manual, pon la variable en `false` y ejecuta `npm run seed` en local exportando las variables cloud. Es destructivo; sólo hazlo sobre una base de demostración.
+7. Espera a que el log muestre `Seed completado` y a que `/health` responda `{"tidb":true,"mongodb":true,"status":"ok"}`.
+8. Prueba login con `alex@evo.app` / `Demo1234!`, instala la PWA, abre `/tecnica` con cámara y activa el panel de 5 toques en Perfil.
 
 El blueprint usa `plan: free`. El servicio gratuito se duerme tras 15 minutos de inactividad y tarda alrededor de un minuto en despertar; para la revisión puedes cambiar `plan` a `0.5c-512mb` o visitar `/health` justo antes de mostrarlo.
 

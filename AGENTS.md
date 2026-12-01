@@ -256,4 +256,9 @@ Plan acordado con el usuario: trabajar en etapas y **pausar al final de cada una
   - Verificado con API real: login Alex → `premium:true` y suscripción `activa`; login Marta → `premium:false`; compra simulada de Marta → `premium:true` tras el pago; caída Mongo y caída TiDB → response con `respaldo.completo:true`, 13 tablas, 7 colecciones y `usuarios_con_hash=false`; recuperación → `/health` = `tidb:true, mongodb:true`.
   - Datos de prueba eliminados con `npm run seed`; `/health` vuelve a `tidb: true, mongodb: true`.
 
-**Siguiente acción:** el usuario debe cargar sus credenciales reales en Render, verificar `/health`, ejecutar `npm run seed` contra esas nubes antes de invitar al profesor y probar la PWA/análisis de técnica por HTTPS; no hay credenciales en el repositorio.
+- [x] **Ajuste posterior · seed automático en Render.** *(completada: `EVO_AUTO_SEED=true` ejecuta `ejecutarSeed({ cerrar: false })` al arrancar antes de `initTiDB`/`connectMongo`; el seed ahora es reutilizable y el `process.exit` queda sólo para ejecución directa; `render.yaml` y `.env.example` documentan la bandera; `npm run build` OK)*
+  - **Decisión del usuario:** quiere que los datos demo estén listos cada vez que Render inicie la app, sin ejecutar `npm run seed` a mano en la nube.
+  - Advertencia aplicada: el seed es destructivo y reinicia usuarios, sesiones, riesgo, premium y fallos controlados; por eso la bandera por defecto es `false` y sólo `render.yaml` la activa.
+  - Verificado en local: arranque con `EVO_AUTO_SEED=true` mostró `Seed completado` antes de `EVO API escuchando`, `/health` = `tidb:true, mongodb:true`, login Alex → `premium:true`; `npm run seed` directo sigue funcionando tras el refactor.
+
+**Siguiente acción:** hacer commit/push de este ajuste para que Render automaticen el seed; después verificar `/health` y probar la PWA/análisis de técnica por HTTPS; no hay credenciales en el repositorio.
