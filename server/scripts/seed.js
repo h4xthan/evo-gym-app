@@ -295,6 +295,12 @@ async function main() {
   const marta = usuarios['marta@evo.app'];
 
   await tidbExecute(
+    `INSERT INTO suscripciones (usuario_id, plan, monto, estado)
+     VALUES (?, 'premium', 149.00, 'activa')`,
+    [alex.id],
+  );
+
+  await tidbExecute(
     `INSERT INTO parejas_responsabilidad (usuario_id, companero_id, activa)
      VALUES (?, ?, 1), (?, ?, 1)`,
     [alex.id, ana.id, ana.id, alex.id],

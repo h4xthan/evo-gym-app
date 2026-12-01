@@ -3,6 +3,7 @@ import { getPool, withTimeout } from '../db/tidb.js';
 import { mongoUp } from '../db/mongo.js';
 import { requireAuth } from '../middleware/auth.js';
 import { asyncHandler } from '../middleware/errors.js';
+import { esPremium } from '../services/suscripciones.js';
 
 const router = Router();
 router.use(requireAuth);
@@ -30,6 +31,7 @@ router.post(
         ok: true,
         plan,
         monto,
+        premium: await esPremium(req.usuario.id),
         degradado: !mongoUp(),
         mensaje:
           'Plan premium simulado activado. No se realizó ningún cobro real.',

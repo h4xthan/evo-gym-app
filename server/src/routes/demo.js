@@ -5,6 +5,8 @@ import { firmarToken, requireAuth } from '../middleware/auth.js';
 import { asyncHandler, httpError } from '../middleware/errors.js';
 import { calcularRiesgo } from '../services/abandono.js';
 import { calcularRacha } from '../services/racha.js';
+import { esPremium } from '../services/suscripciones.js';
+import { crearSnapshotPreFallo } from '../services/respaldo.js';
 import {
   cambiarFalla,
   estadoFallas,
@@ -84,6 +86,7 @@ router.post(
     }
     const usuario = rows[0];
     delete usuario.hash;
+    usuario.premium = await esPremium(usuario.id);
     const riesgo = await calcularRiesgo(usuario.id);
     const racha = await calcularRacha(usuario.id);
     res.json({
@@ -122,6 +125,14 @@ router.post(
   asyncHandler(async (req, res) => {
     const { base, accion } = req.body || {};
     let resultado;
+    let respaldo = null;
+    if (accion === 'caer' && ['tidb', 'mongodb'].includes(base)) {
+      try {
+        respaldo = await crearSnapshotPreFallo(`${base}-caer`);
+      } catch (err) {
+        respaldo = { archivo: null, completo: false, errores: [err.message] };
+      }
+    }
     if (base === 'todas' && accion === 'recuperar') {
       resultado = await recuperarTodas();
     } else {
@@ -134,6 +145,7 @@ router.post(
     res.json({
       ok: true,
       ...resultado,
+      respaldo,
       estado: estadoFallas(),
       health: {
         tidb: await tidbHealth(),

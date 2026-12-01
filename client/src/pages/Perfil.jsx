@@ -147,12 +147,17 @@ export default function Perfil() {
       const res = await api.post('/api/demo/fallas', { base, accion });
       setFallas(res.estado || res);
       await consultarSalud();
-      mostrarAviso(
-        accion === 'caer'
-          ? `${base === 'tidb' ? 'TiDB' : 'MongoDB'} caído para la demostración.`
-          : 'Bases recuperadas.',
-        accion === 'caer' ? 'error' : 'success',
-      );
+      const nombreBase = base === 'tidb' ? 'TiDB' : base === 'mongodb' ? 'MongoDB' : 'Bases';
+      if (accion === 'caer') {
+        mostrarAviso(
+          res.respaldo?.archivo
+            ? `${nombreBase} caída para la demostración. Respaldo automático guardado: ${res.respaldo.archivo}`
+            : `${nombreBase} caída para la demostración. El respaldo automático no se pudo completar.`,
+          res.respaldo?.archivo ? 'info' : 'error',
+        );
+      } else {
+        mostrarAviso('Bases recuperadas.', 'success');
+      }
     } catch (err) {
       mostrarAviso(err.message, 'error');
     }

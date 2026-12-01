@@ -5,6 +5,7 @@ import { mongoUp } from '../db/mongo.js';
 import { firmarToken } from '../middleware/auth.js';
 import { asyncHandler, httpError } from '../middleware/errors.js';
 import { crearRutinasBase } from '../services/rutinas.js';
+import { esPremium } from '../services/suscripciones.js';
 
 const router = Router();
 
@@ -83,7 +84,7 @@ router.post(
     const rows = await tidbQuery('SELECT * FROM usuarios WHERE id = ?', [
       result.insertId,
     ]);
-    const usuario = usuarioPublico(rows[0]);
+    const usuario = { ...usuarioPublico(rows[0]), premium: await esPremium(result.insertId) };
     res.status(201).json({
       token: firmarToken(usuario),
       usuario,
@@ -107,7 +108,7 @@ export const loginHandler = async (req, res) => {
   if (!ok) {
     throw httpError(401, 'Correo o contraseña incorrectos.', 'CREDENCIALES');
   }
-  const usuario = usuarioPublico(rows[0]);
+  const usuario = { ...usuarioPublico(rows[0]), premium: await esPremium(rows[0].id) };
   res.json({ token: firmarToken(usuario), usuario, degradado: !mongoUp() });
 };
 

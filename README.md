@@ -110,13 +110,13 @@ El blueprint usa `plan: free`. El servicio gratuito se duerme tras 15 minutos de
 
 | Cuenta | Contraseña | Perfil | Riesgo esperado |
 |---|---|---|---|
-| `alex@evo.app` | `Demo1234!` | Constante · racha 4 semanas | bajo |
-| `marta@evo.app` | `Demo1234!` | Bajó un poco el ritmo | medio (~45) |
-| `luis@evo.app` | `Demo1234!` | Enfriándose | alto (~60-70) |
-| `sofia@evo.app` | `Demo1234!` | Ausente (14+ días) | crítico |
-| `ana@evo.app` | `Demo1234!` | Compañera de Alex | bajo |
+| `alex@evo.app` | `Demo1234!` | Constante · racha 4 semanas · premium | bajo |
+| `marta@evo.app` | `Demo1234!` | Bajó un poco el ritmo · sin premium | medio (~45) |
+| `luis@evo.app` | `Demo1234!` | Enfriándose · sin premium | alto (~60-70) |
+| `sofia@evo.app` | `Demo1234!` | Ausente (14+ días) · sin premium | crítico |
+| `ana@evo.app` | `Demo1234!` | Compañera de Alex · sin premium | bajo |
 
-**Panel de demo oculto:** en **Perfil**, toca **5 veces el logo EVO**. Permite cambiar entre *Constante*, *Ritmo medio*, *Enfriándose* y *Ausente* y recalcular el riesgo al instante.
+**Panel de demo oculto:** en **Perfil**, toca **5 veces el logo EVO**. Permite cambiar entre *Constante*, *Ritmo medio*, *Enfriándose* y *Ausente* y recalcular el riesgo al instante. Antes de provocar una caída controlada se guarda automáticamente un snapshot JSON de ambas bases en `backups/` (últimas 4 copias); la compra simulada de premium habilita la demo y la cámara en `/tecnica`.
 
 ## Pantallas
 
@@ -134,11 +134,15 @@ El blueprint usa `plan: free`. El servicio gratuito se duerme tras 15 minutos de
 | `/regreso` | Plan de rescate / Vuelta suave |
 | `/perfil` | Datos, títulos, ajustes, premium, historial de técnica y panel demo |
 | `/tecnica` | Catálogo de ejercicios no personalizados |
-| `/tecnica/:id` | Cómo se hace + análisis de técnica con cámara |
+| `/tecnica/:id` | Premium: cómo se hace + cámara · Sin premium: mapa corporal y recomendaciones |
 
 Notas de `/entrenar`: al abrir sin parámetros muestra un selector con rutinas predeterminadas y rutinas creadas por el usuario, con opción **CREAR RUTINA**. Inicio/Rutinas abren directo con `/entrenar?rutina=<id>` y Vuelta suave usa `/entrenar?regreso=1`, por lo que omiten el selector. Durante la sesión activa se oculta la navegación inferior; **SALIR** pide confirmación y descarta la sesión sin modificar la rutina. **TERMINAR RUTINA** guarda solo la sesión: pesos y reps quedan en `workout_logs` y `resumen_sesion`; la rutina original no cambia.
 
 Notas de `/tecnica`: es un modo independiente. Cada ejercicio del catálogo tiene **VER CÓMO SE HACE** y **ANALIZAR MI TÉCNICA**. El usuario elige 30/60/90/120 s y vista lateral/frontal; MediaPipe Pose Landmarker analiza los landmarks en vivo pero no muestra correcciones hasta terminar. No se graba ni sube video. En celular requiere HTTPS y permiso de cámara. El stream se adjunta después de montar el `<video>` y se espera a `readyState >= 2` con `videoWidth/videoHeight > 0` antes de llamar a `detectForVideo`; las marcas de tiempo son monótonas y el delegate es CPU. Los cuadros sin imagen válida se omiten; si el landmarker falla 15 veces seguidas, la sesión se finaliza con confiabilidad baja y mensajes preventivos, sin mostrar “El analizador dejó de responder”. El resultado queda en `analisis_tecnica` y se consulta desde Perfil/Progreso. La confianza ya no depende sólo de la visibilidad: primero se detecta cada ciclo completo cerrado→pico→cerrado y después se puntúa cada repetición de 0 a 100. `precision_pct` es el promedio de esos puntajes, no una proporción de cuadros. `client/src/lib/criterios.js` define 19 patrones por familia biomecánica: `θ` interno (180° extendido, 90° flexionado), `φ` de elevación/abducción, normalización por distancias corporales, vista lateral para codo/rodilla/bisagra y frontal para abducción; máquinas y vistas parciales se marcan como `limitado`. `pose.js` fija el lado con histerésis, descarta saltos >55°, calibra el rango con percentiles 5–95, invierte la señal en patrones de flexión y usa umbrales relativos con confirmación de 2 cuadros; si no aparece ciclo a los 7 s y 14 s relaja los umbrales. Cada repetición pondera 25 % amplitud, 20 % continuidad, 10 % pico único, 20 % estabilidad, 20 % técnica y 5 % ritmo, con umbrales mínimos por familia. El resultado muestra **VÁLIDAS / DETECTADAS** y todas las repeticiones como `BIEN` o `A MEJORAR`, con puntaje, duración y tips en **REPETICIÓN A REPETICIÓN**; el backend guarda `repeticiones_detectadas`, `limitado`, `codigos` y `duracion_seg`. Con movimientos al azar el resultado es `confiabilidad: baja`, precisión baja y mensajes preventivos por familia.
+
+**Premium en técnica:** `esPremium()` consulta la última fila de `suscripciones` y exige `estado = 'activa'`. Solo premium ve **VER CÓMO SE HACE** y **ANALIZAR MI TÉCNICA**. Los usuarios sin premium ven **AYUDA**, eligen dolor/estímulo/tensión e intensidad 0–10 sobre un mapa corporal de frente/espalda y reciben recomendaciones preventivas por reglas locales (`client/src/lib/recomendaciones.js`). El seed deja a Alex como premium y a los demás perfiles como no premium.
+
+**Respaldos:** cada usuario descarga su propio JSON con **RESPALDO DE MIS DATOS · DESCARGAR JSON** (`GET /api/respaldo`, parcial si MongoDB cae). Además, `POST /api/demo/fallas` con `accion: 'caer'` escribe antes un snapshot completo de TiDB y MongoDB en `backups/snapshot-*.json`, conserva las 4 copias más recientes y omite hashes de contraseña. La respuesta incluye `respaldo` con el nombre del archivo y el toast lo muestra en Perfil.
 
 ## API
 
@@ -167,8 +171,10 @@ Prefijo `/api`, JWT de 2 h (`Authorization: Bearer <token>`).
 | POST | `/api/riesgo/regreso/aceptar` | Pausa la racha |
 | POST | `/api/riesgo/regreso/ajustar` | Ajusta meta semanal |
 | POST | `/api/compras` | Premium simulado con transacción |
+| GET | `/api/respaldo` | JSON del usuario autenticado |
 | GET | `/health` | `{ tidb, mongodb, status }` |
 | GET/POST | `/api/demo/perfiles` · `/api/demo/perfil` | Panel de demo |
+| GET/POST | `/api/demo/fallas/estado` · `/api/demo/fallas` | Caídas controladas con snapshot previo |
 
 ## Datos
 

@@ -4,6 +4,7 @@ import { requireAuth } from '../middleware/auth.js';
 import { asyncHandler, httpError } from '../middleware/errors.js';
 import { calcularRacha } from '../services/racha.js';
 import { ultimoRiesgo } from '../services/abandono.js';
+import { esPremium } from '../services/suscripciones.js';
 
 const router = Router();
 router.use(requireAuth);
@@ -32,10 +33,13 @@ async function perfilCompleto(usuarioId) {
     [usuarioId],
   );
   const riesgo = await ultimoRiesgo(usuarioId);
+  const premium = await esPremium(usuarioId);
+  u.premium = premium;
   return {
     usuario: u,
     racha,
     titulos: hitos,
+    premium,
     suscripcion: suscripciones[0] || null,
     consentimientos: consentRows[0] || { avisar_companero: 1, notificaciones: 1 },
     riesgo,

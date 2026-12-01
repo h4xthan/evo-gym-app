@@ -8,11 +8,14 @@ import { IconSearch } from '../components/Icons.jsx';
 import { api } from '../lib/api.js';
 import { obtenerFicha } from '../lib/tecnica.js';
 import { useUi } from '../context/UiContext.jsx';
+import { useAuth } from '../context/AuthContext.jsx';
 
 const ORDEN = ['Pecho', 'Espalda', 'Pierna', 'Hombro', 'Brazo', 'Core'];
 
 export default function Tecnica() {
   const { mostrarAviso } = useUi();
+  const { usuario } = useAuth();
+  const premium = Boolean(usuario?.premium);
   const [ejercicios, setEjercicios] = useState([]);
   const [busqueda, setBusqueda] = useState('');
   const [cargando, setCargando] = useState(true);
@@ -52,7 +55,11 @@ export default function Tecnica() {
         showLogo
         eyebrow="TÉCNICA EVO"
         title="APRENDE Y MEJORA"
-        subtitle="Mira cómo se hace y analiza tu ejecución cuando quieras."
+        subtitle={
+          premium
+            ? 'Mira cómo se hace y analiza tu ejecución cuando quieras.'
+            : 'Cuéntanos cómo te sientes y recibe una guía breve para cada ejercicio.'
+        }
       />
       <div className="search mb-16">
         <IconSearch />
@@ -83,7 +90,7 @@ export default function Tecnica() {
                           <span className="muted">{ejercicio.grupo_muscular} · {ejercicio.equipo}</span>
                         </div>
                         <Link className="btn btn--primary btn--sm" to={`/tecnica/${ejercicio.id}`}>
-                          VER
+                          {premium ? 'VER' : 'AYUDA'}
                         </Link>
                       </div>
                       <span className="tecnica-nivel">

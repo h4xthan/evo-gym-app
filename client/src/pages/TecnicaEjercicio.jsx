@@ -3,6 +3,7 @@ import { useNavigate, useParams } from 'react-router-dom';
 import { DrawingUtils, FilesetResolver, PoseLandmarker } from '@mediapipe/tasks-vision';
 import { AppLayout, PageHeader } from '../components/Layout.jsx';
 import DemoPatron from '../components/DemoPatron.jsx';
+import GuiaCorporal from '../components/GuiaCorporal.jsx';
 import Origen from '../components/Origen.jsx';
 import { Button, Card, Eyebrow, ProgressBar } from '../components/ui.jsx';
 import { IconCheck, IconClock, IconPlay, IconShield } from '../components/Icons.jsx';
@@ -15,6 +16,7 @@ import {
   guardarAnalisisPendiente,
 } from '../lib/offline.js';
 import { useUi } from '../context/UiContext.jsx';
+import { useAuth } from '../context/AuthContext.jsx';
 
 function uuid() {
   if (globalThis.crypto?.randomUUID) return globalThis.crypto.randomUUID();
@@ -74,6 +76,8 @@ export default function TecnicaEjercicio() {
   const { id } = useParams();
   const navigate = useNavigate();
   const { mostrarAviso, online } = useUi();
+  const { usuario } = useAuth();
+  const premium = Boolean(usuario?.premium);
   const [ejercicio, setEjercicio] = useState(null);
   const [ficha, setFicha] = useState(null);
   const [fase, setFase] = useState('demo');
@@ -125,6 +129,13 @@ export default function TecnicaEjercicio() {
   }, []);
 
   useEffect(() => () => detener(), [detener]);
+
+  useEffect(() => {
+    if (!premium && fase !== 'demo') {
+      detener();
+      setFase('demo');
+    }
+  }, [premium, fase, detener]);
 
   useEffect(() => {
     let vivo = true;
@@ -403,6 +414,21 @@ export default function TecnicaEjercicio() {
           <p className="muted">{error}</p>
           <Button className="mt-12" onClick={() => navigate('/tecnica')}>VOLVER AL CATÁLOGO</Button>
         </Card>
+      </AppLayout>
+    );
+  }
+
+  if (!premium && ejercicio) {
+    return (
+      <AppLayout>
+        <PageHeader
+          eyebrow="GUÍA EVO"
+          title={ejercicio.nombre.toUpperCase()}
+          subtitle={`${ejercicio.grupo_muscular} · ${ejercicio.equipo}`}
+          onBack={() => navigate('/tecnica')}
+        />
+        <GuiaCorporal ejercicio={ejercicio} ficha={ficha} />
+        <Origen tidb={['ejercicios']} />
       </AppLayout>
     );
   }
