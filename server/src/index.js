@@ -81,7 +81,7 @@ app.use(errorHandler);
 async function arrancar() {
   if (config.autoSeed) {
     try {
-      await ejecutarSeed({ cerrar: false });
+      await ejecutarSeed({ cerrar: false, soloSiVacio: true });
     } catch (err) {
       console.error('[Seed automático] falló; la API continuará con los datos existentes:', err.message);
     }

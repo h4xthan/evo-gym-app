@@ -268,4 +268,8 @@ Plan acordado con el usuario: trabajar en etapas y **pausar al final de cada una
 - [x] **Ajuste posterior · mapa corporal anatómico.** *(completada: `GuiaCorporal.jsx` reemplaza círculos y líneas por silueta humana y formas musculares en SVG con frente/espalda, simetría por espejo y zonas clicables; `recomendaciones.js` guarda cada músculo como `path` en vez de elipses; `npm run build` OK)*
   - **Decisión del usuario:** quiere que los "muñecos" se vean como musculatura humana real, no como bolitas; se conservan las 12 zonas, sensaciones e intensidad 0–10.
 
+- [x] **Ajuste posterior · seed automático una sola vez.** *(completada: `ejecutarSeed({ soloSiVacio: true })` consulta `COUNT(*) FROM usuarios` y omite `limpiar()` si ya hay datos; el arranque automático usa esa opción; los reinicios de Render ya no borran sesiones, riesgo, premium ni fallos controlados; `npm run seed` directo sigue siendo destructivo; `npm run build` OK)*
+  - **Decisión del usuario:** quiere que los datos queden seedeados una vez y que se conserven al recargar/reiniciar la app en Render.
+  - Verificado en local: con datos existentes el arranque muestra `[Seed] ya existen datos; se omite el seed automático sin borrar nada.`; con la base vacía ejecuta el seed completo.
+
 **Siguiente acción:** hacer commit/push de este ajuste y aceptar la nueva versión de la PWA en el celular; no hay credenciales en el repositorio.

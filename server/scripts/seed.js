@@ -229,7 +229,7 @@ async function crearSesion({
   }
 }
 
-export async function ejecutarSeed({ cerrar = true } = {}) {
+export async function ejecutarSeed({ cerrar = true, soloSiVacio = false } = {}) {
   console.log('Iniciando seed de EVO…');
   const tidbOk = await initTiDB({ schema: true });
   if (!tidbOk) {
@@ -240,6 +240,17 @@ export async function ejecutarSeed({ cerrar = true } = {}) {
     console.warn('MongoDB no disponible: el seed continuará solo con TiDB.');
   } else {
     await ensureMongoIndexes();
+  }
+  if (soloSiVacio) {
+    const filas = await tidbQuery('SELECT COUNT(*) AS total FROM usuarios');
+    if (Number(filas[0]?.total) > 0) {
+      console.log('[Seed] ya existen datos; se omite el seed automático sin borrar nada.');
+      if (cerrar) {
+        await closeTiDB();
+        await mongoose.disconnect().catch(() => {});
+      }
+      return false;
+    }
   }
   await limpiar();
 
