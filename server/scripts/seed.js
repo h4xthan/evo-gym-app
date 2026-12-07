@@ -19,36 +19,61 @@ import { calcularRiesgo } from '../src/services/abandono.js';
 import { sqlDate } from '../src/services/sesiones.js';
 
 const EJERCICIOS = [
-  ['Press inclinado', 'Pecho', 'Mancuernas'],
-  ['Press banca', 'Pecho', 'Barra'],
-  ['Aperturas', 'Pecho', 'Polea'],
-  ['Fondos', 'Pecho', 'Peso corporal'],
-  ['Pec deck', 'Pecho', 'Máquina'],
-  ['Jalón al pecho', 'Espalda', 'Polea'],
-  ['Remo con barra', 'Espalda', 'Barra'],
-  ['Remo unilateral', 'Espalda', 'Mancuerna'],
-  ['Dominadas', 'Espalda', 'Peso corporal'],
-  ['Pullover', 'Espalda', 'Polea'],
-  ['Sentadilla', 'Pierna', 'Barra'],
-  ['Prensa', 'Pierna', 'Máquina'],
-  ['Peso muerto rumano', 'Pierna', 'Barra'],
-  ['Zancadas', 'Pierna', 'Mancuernas'],
-  ['Curl femoral', 'Pierna', 'Máquina'],
-  ['Extensión de cuádriceps', 'Pierna', 'Máquina'],
-  ['Elevación de gemelos', 'Pierna', 'Máquina'],
-  ['Hip thrust', 'Pierna', 'Barra'],
   ['Press militar', 'Hombro', 'Barra'],
   ['Elevaciones laterales', 'Hombro', 'Mancuernas'],
-  ['Pájaros', 'Hombro', 'Mancuernas'],
-  ['Face pull', 'Hombro', 'Polea'],
   ['Curl bíceps', 'Brazo', 'Mancuernas'],
   ['Curl martillo', 'Brazo', 'Mancuernas'],
-  ['Tríceps polea', 'Brazo', 'Polea'],
   ['Extensión de tríceps', 'Brazo', 'Mancuerna'],
-  ['Plancha', 'Core', 'Peso corporal'],
-  ['Crunch en polea', 'Core', 'Polea'],
-  ['Rueda abdominal', 'Core', 'Peso corporal'],
-  ['Elevación de piernas', 'Core', 'Peso corporal'],
+  ['Tríceps polea', 'Brazo', 'Polea'],
+  ['Sentadilla', 'Pierna', 'Barra'],
+  ['Zancadas', 'Pierna', 'Mancuernas'],
+  ['Peso muerto rumano', 'Pierna', 'Barra'],
+  ['Elevación de gemelos', 'Pierna', 'Máquina'],
+];
+
+const PLANES = [
+  {
+    clave: 'principiante',
+    nombre: 'Principiante',
+    dias_semana: 2,
+    duracion_min: '45–60 min',
+    ejercicios_rango: '5–6',
+    series_rango: '12–15',
+    rasgos: [
+      '2 días por semana',
+      'Ejercicios básicos y máquinas',
+      'Enfoque en técnica',
+      'Primer mes de adaptación',
+    ],
+  },
+  {
+    clave: 'intermedio',
+    nombre: 'Intermedio',
+    dias_semana: 3,
+    duracion_min: '60–75 min',
+    ejercicios_rango: '6–8',
+    series_rango: '15–20',
+    rasgos: [
+      '3 días por semana',
+      'Torso · Pierna · Full body',
+      'Progresión de cargas',
+      '2–6 meses entrenando',
+    ],
+  },
+  {
+    clave: 'avanzado',
+    nombre: 'Avanzado',
+    dias_semana: 4,
+    duracion_min: '75–90 min',
+    ejercicios_rango: '8–10',
+    series_rango: '20–25',
+    rasgos: [
+      '4 días por semana',
+      'Torso · Pierna · Empuje · Tirón',
+      'Periodización y RPE',
+      'Más de 6 meses entrenando',
+    ],
+  },
 ];
 
 const USUARIOS = [
@@ -267,14 +292,35 @@ export async function ejecutarSeed({ cerrar = true, soloSiVacio = false } = {}) 
       [t.nombre, t.semanas],
     );
   }
+  for (const p of PLANES) {
+    await tidbExecute(
+      `INSERT INTO planes
+        (clave, nombre, dias_semana, duracion_min, ejercicios_rango, series_rango, rasgos)
+       VALUES (?, ?, ?, ?, ?, ?, ?)
+       ON DUPLICATE KEY UPDATE nombre = VALUES(nombre), dias_semana = VALUES(dias_semana),
+         duracion_min = VALUES(duracion_min), ejercicios_rango = VALUES(ejercicios_rango),
+         series_rango = VALUES(series_rango), rasgos = VALUES(rasgos)`,
+      [
+        p.clave,
+        p.nombre,
+        p.dias_semana,
+        p.duracion_min,
+        p.ejercicios_rango,
+        p.series_rango,
+        JSON.stringify(p.rasgos),
+      ],
+    );
+  }
 
   const hash = await bcrypt.hash('Demo1234!', 10);
   const usuarios = {};
   for (const u of USUARIOS) {
     const result = await tidbExecute(
       `INSERT INTO usuarios
-        (email, hash, nombre, objetivo, nivel, meta_semanal, dias_entreno, hora_planificada, identidad)
-       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+        (email, hash, nombre, objetivo, nivel, meta_semanal, dias_entreno, hora_planificada,
+         identidad, nivel_asignado, franja_horaria, minutos_disponibles, recordatorio,
+         onboarding_paso, onboarding_completo)
+       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 60, 1, 3, 1)`,
       [
         u.email,
         hash,
@@ -285,6 +331,8 @@ export async function ejecutarSeed({ cerrar = true, soloSiVacio = false } = {}) 
         u.dias_entreno,
         u.hora_planificada,
         u.identidad,
+        u.nivel.toLowerCase(),
+        Number(String(u.hora_planificada).slice(0, 2)) < 12 ? 'manana' : 'tarde',
       ],
     );
     usuarios[u.email] = { id: result.insertId, ...u };

@@ -11,6 +11,9 @@
   --accent-text: #186D30;
   --accent-soft: #E2F4E5;
   --accent-border: #1F7D38;
+  --accent-select: #CFE9A8;
+  --accent-on-dark: #AFFA01;
+  --shadow-overlay: 0 18px 48px rgba(10, 20, 12, 0.18);
   --warn: #B26A00;
   --on-media: #FFFFFF;
   --radius: 16px;
@@ -42,6 +45,9 @@
   --accent-text: #63D87A;
   --accent-soft: #19301E;
   --accent-border: #35A852;
+  --accent-select: #294A2C;
+  --accent-on-dark: #AFFA01;
+  --shadow-overlay: 0 18px 48px rgba(0, 0, 0, 0.55);
   --warn: #F2B25A;
   --on-media: #FFFFFF;
   --danger: #FFB4AB;

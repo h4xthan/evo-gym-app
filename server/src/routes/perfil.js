@@ -64,6 +64,12 @@ router.put(
       'dias_entreno',
       'hora_planificada',
       'identidad',
+      'nivel_asignado',
+      'franja_horaria',
+      'minutos_disponibles',
+      'recordatorio',
+      'onboarding_paso',
+      'onboarding_completo',
     ];
     const sets = [];
     const params = [];

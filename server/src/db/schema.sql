@@ -127,3 +127,14 @@ CREATE TABLE IF NOT EXISTS consentimientos (
   avisar_companero TINYINT NOT NULL DEFAULT 1,
   notificaciones TINYINT NOT NULL DEFAULT 1
 );
+
+CREATE TABLE IF NOT EXISTS planes (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  clave VARCHAR(20) NOT NULL UNIQUE,
+  nombre VARCHAR(40) NOT NULL,
+  dias_semana TINYINT NOT NULL,
+  duracion_min VARCHAR(20) NOT NULL,
+  ejercicios_rango VARCHAR(20) NOT NULL,
+  series_rango VARCHAR(20) NOT NULL,
+  rasgos JSON NULL
+);

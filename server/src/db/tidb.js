@@ -80,6 +80,7 @@ export async function initTiDB({ schema = true } = {}) {
       for (const statement of statements) {
         await pool.query(statement);
       }
+      await ensureColumns();
       if (config.tidb.ssl) {
         try {
           await pool.query('ALTER TABLE resumen_sesion SET TIFLASH REPLICA 1');
@@ -96,6 +97,30 @@ export async function initTiDB({ schema = true } = {}) {
     lastError = err;
     console.error('[TiDB] no disponible:', err.message);
     return false;
+  }
+}
+
+const COLUMNAS_NUEVAS = [
+  ['nivel_asignado', "VARCHAR(20) NULL"],
+  ['franja_horaria', "VARCHAR(12) NULL"],
+  ['minutos_disponibles', 'SMALLINT NULL'],
+  ['recordatorio', 'TINYINT NOT NULL DEFAULT 1'],
+  ['onboarding_paso', 'TINYINT NOT NULL DEFAULT 0'],
+  ['onboarding_completo', 'TINYINT NOT NULL DEFAULT 0'],
+];
+
+async function ensureColumns() {
+  const filas = await pool.query(
+    `SELECT COLUMN_NAME FROM INFORMATION_SCHEMA.COLUMNS
+     WHERE TABLE_SCHEMA = ? AND TABLE_NAME = 'usuarios'`,
+    [config.tidb.database],
+  );
+  const existentes = new Set((filas[0] || []).map((f) => f.COLUMN_NAME));
+  for (const [nombre, definicion] of COLUMNAS_NUEVAS) {
+    if (!existentes.has(nombre)) {
+      await pool.query(`ALTER TABLE usuarios ADD COLUMN ${nombre} ${definicion}`);
+      console.log(`[TiDB] columna añadida: usuarios.${nombre}`);
+    }
   }
 }
 

@@ -35,7 +35,14 @@ export default function App() {
       <ScrollToTop />
       <Routes>
         <Route path="/" element={<Welcome />} />
-        <Route path="/onboarding" element={<Onboarding />} />
+        <Route
+          path="/onboarding"
+          element={
+            <ProtectedRoute>
+              <Onboarding />
+            </ProtectedRoute>
+          }
+        />
         <Route path="/entrar" element={<Auth />} />
         <Route path="/login" element={<Auth />} />
 

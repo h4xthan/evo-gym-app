@@ -3,14 +3,14 @@ import { tidbQuery, tidbExecute } from '../db/tidb.js';
 export const PLANTILLAS = [
   {
     nombre: 'Torso A',
-    descripcion: 'Pecho, espalda y brazos',
+    descripcion: 'Hombros y brazos',
     ejercicios: [
-      ['Press inclinado', 3, 8, 60],
-      ['Jalón al pecho', 3, 10, 50],
-      ['Press banca', 3, 8, 70],
-      ['Remo con barra', 3, 10, 55],
+      ['Press militar', 3, 8, 40],
       ['Elevaciones laterales', 3, 12, 10],
       ['Curl bíceps', 3, 12, 12],
+      ['Curl martillo', 3, 12, 12],
+      ['Extensión de tríceps', 3, 12, 14],
+      ['Tríceps polea', 3, 12, 25],
     ],
   },
   {
@@ -18,11 +18,9 @@ export const PLANTILLAS = [
     descripcion: 'Fuerza y volumen de pierna',
     ejercicios: [
       ['Sentadilla', 4, 8, 80],
-      ['Prensa', 3, 10, 140],
       ['Peso muerto rumano', 3, 10, 70],
-      ['Curl femoral', 3, 12, 40],
-      ['Extensión de cuádriceps', 3, 12, 45],
-      ['Elevación de gemelos', 2, 15, 60],
+      ['Zancadas', 3, 12, 20],
+      ['Elevación de gemelos', 3, 15, 60],
     ],
   },
 ];

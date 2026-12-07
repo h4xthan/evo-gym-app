@@ -164,7 +164,7 @@ export default function Companero() {
               <span className="avatar">{primerNombre(pareja.nombre)[0]}</span>
               <div className="grow">
                 <div className="card-title">{pareja.nombre.toUpperCase()}</div>
-                <p className="tiny mt-8" style={{ color: 'rgba(0,0,0,.64)' }}>
+                <p className="tiny mt-8 muted">
                   Tu compañera de constancia ·{' '}
                   {pareja.consentimiento
                     ? pareja.entreno_hoy

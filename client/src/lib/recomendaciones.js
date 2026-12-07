@@ -1,6 +1,6 @@
 export const SENSACIONES = [
   { id: 'estimulo', etiqueta: 'ESTÍMULO', color: 'var(--accent)' },
-  { id: 'dolor', etiqueta: 'DOLOR', color: '#FFFFFF' },
+  { id: 'dolor', etiqueta: 'DOLOR', color: 'var(--warn)' },
   { id: 'tension', etiqueta: 'TENSIÓN', color: 'var(--accent-soft)' },
 ];
 

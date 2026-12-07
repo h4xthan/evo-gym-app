@@ -4,7 +4,7 @@ import { AppLayout } from '../components/Layout.jsx';
 import Logo from '../components/Logo.jsx';
 import Origen from '../components/Origen.jsx';
 import Sheet from '../components/Sheet.jsx';
-import { Button, Card, Eyebrow, Field, Input, ProgressBar, Toggle } from '../components/ui.jsx';
+import { Button, Card, Eyebrow, Field, Input, ProgressBar, Toggle, WeekSchedule } from '../components/ui.jsx';
 import {
   IconCheck,
   IconClock,
@@ -473,31 +473,45 @@ export default function Entrenar() {
       e.nombre.toLowerCase().includes(busquedaEjercicio.trim().toLowerCase()),
     );
 
-    const tarjetaRutina = (r) => (
-      <Card key={r.id} className="card--tight">
-        <div className="row between">
-          <div className="grow">
-            <div className="routine-row__name">{r.nombre}</div>
-            <div className="tiny mt-8 muted" style={{}}>
-              {r.descripcion || 'Tu plan de entrenamiento'}
-            </div>
+    let cacheInicio = null;
+    try {
+      cacheInicio = JSON.parse(localStorage.getItem('evo-inicio') || 'null');
+    } catch {
+      cacheInicio = null;
+    }
+    const semana = cacheInicio?.semana || [];
+    const diaHoy = semana.find((d) => d.es_hoy);
+    const recomendada =
+      rutinas.find((r) => r.id === cacheInicio?.entrenamiento_hoy?.id) || predeterminadas[0] || rutinas[0];
+
+    const tarjetaRutina = (r) => {
+      const recomendadaActual = recomendada?.id === r.id;
+      return (
+        <Card key={r.id} className={`routine-mini ${recomendadaActual ? 'routine-mini--feature' : ''}`}>
+          <div className="routine-mini__top">
+            <span className="routine-mini__tag">{esPredeterminada(r) ? 'EVO' : 'MÍA'}</span>
+            {recomendadaActual && <span className="routine-mini__hoy">HOY</span>}
           </div>
-          <span className="pill">{esPredeterminada(r) ? 'EVO' : 'MÍA'}</span>
-        </div>
-        <p className="tiny mt-8 muted" style={{}}>
-          {totalEjercicios(r)} ejercicios · {totalSeries(r)} series
-        </p>
-        <Button
-          className="mt-12"
-          size="sm"
-          disabled={!r.ejercicios?.length}
-          onClick={() => iniciar(r, minimaParam)}
-        >
-          EMPEZAR
-        </Button>
-        <Origen tidb={['rutinas', 'rutina_ejercicios', 'ejercicios']} />
-      </Card>
-    );
+          <div className="routine-mini__name">{r.nombre}</div>
+          <p className="tiny muted">
+            {totalEjercicios(r)} ejercicios · {totalSeries(r)} series
+          </p>
+          <div className="routine-mini__foot">
+            <span className="tiny muted">{r.descripcion || 'Tu plan de entrenamiento'}</span>
+            <button
+              type="button"
+              className="routine-mini__go"
+              disabled={!r.ejercicios?.length}
+              onClick={() => iniciar(r, minimaParam)}
+              aria-label={`Empezar ${r.nombre}`}
+            >
+              <IconPlay width={16} height={16} />
+            </button>
+          </div>
+          <Origen tidb={['rutinas', 'rutina_ejercicios', 'ejercicios']} />
+        </Card>
+      );
+    };
 
     return (
       <AppLayout>
@@ -506,10 +520,43 @@ export default function Entrenar() {
           <span className="pill">Entrenar</span>
         </div>
         <header className="page-header">
-          <Eyebrow>04 / SESIÓN ACTIVA</Eyebrow>
-          <h1 className="h1">ELIGE TU RUTINA</h1>
-          <p className="muted">Selecciona con qué rutina quieres empezar hoy.</p>
+          <Eyebrow>ENTRENAR</Eyebrow>
+          <h1 className="h1">¿QUÉ TOCA HOY?</h1>
+          <p className="muted">Tu plan se adapta a cómo viene tu semana.</p>
         </header>
+
+        {semana.length > 0 && (
+          <Card className="week-card week-card--compact">
+            <div className="row-between">
+              <span className="eyebrow">TU SEMANA</span>
+              <span className="pill pill--soft">{diaHoy?.es_entreno ? 'DÍA DE ENTRENO' : 'DÍA LIBRE'}</span>
+            </div>
+            <WeekSchedule days={semana} compact className="mt-12" />
+          </Card>
+        )}
+
+        {recomendada && (
+          <Card className="today-routine">
+            <span className="eyebrow">RECOMENDADO PARA HOY</span>
+            <h2 className="today-routine__name">{recomendada.nombre}</h2>
+            <p className="muted">
+              {totalEjercicios(recomendada)} ejercicios · {totalSeries(recomendada)} series ·{' '}
+              {diaHoy?.es_entreno ? 'según tu plan' : 'puedes adelantar'}
+            </p>
+            <div className="btn-row mt-12">
+              <Button
+                disabled={!recomendada.ejercicios?.length}
+                onClick={() => iniciar(recomendada, minimaParam)}
+              >
+                <IconPlay width={16} height={16} /> EMPEZAR
+              </Button>
+              <Button variant="secondary" onClick={() => iniciar(recomendada, true)} disabled={!recomendada.ejercicios?.length}>
+                SESIÓN DE 10 MIN
+              </Button>
+            </div>
+            <Origen tidb={['rutinas', 'rutina_ejercicios', 'ejercicios']} />
+          </Card>
+        )}
 
         {error && (
           <div className="empty mb-12">
@@ -523,10 +570,10 @@ export default function Entrenar() {
         {predeterminadas.length > 0 && (
           <>
             <div className="section-label">
-              <span>PREDETERMINADAS</span>
+              <span>TUS RUTINAS EVO</span>
               <span>{predeterminadas.length}</span>
             </div>
-            {predeterminadas.map(tarjetaRutina)}
+            <div className="routine-grid">{predeterminadas.map(tarjetaRutina)}</div>
           </>
         )}
 
@@ -535,7 +582,7 @@ export default function Entrenar() {
           <span>{propias.length}</span>
         </div>
         {propias.length ? (
-          propias.map(tarjetaRutina)
+          <div className="routine-grid">{propias.map(tarjetaRutina)}</div>
         ) : (
           <p className="muted mb-12">Todavía no creaste una rutina. Puedes hacerla aquí abajo.</p>
         )}

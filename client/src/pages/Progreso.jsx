@@ -189,7 +189,7 @@ export default function Progreso() {
 
       <Card>
         <div className="row between">
-          <span className="card-title">{data.ejercicio?.nombre || 'PRESS INCLINADO'}</span>
+          <span className="card-title">{data.ejercicio?.nombre || 'EVOLUCIÓN'}</span>
           {mejor && (
             <span className="pill pill--green">
               {mejor.desde} → {mejor.hasta} kg

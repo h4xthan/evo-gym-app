@@ -175,10 +175,10 @@ export default function Resumen() {
         <p className="identity-message">
           YA ERES ALGUIEN QUE ENTRENA {meta} VECES POR SEMANA.
         </p>
-        <p className="tiny" style={{ color: 'rgba(0,0,0,.7)', letterSpacing: 0.6 }}>
+        <p className="tiny muted" style={{ letterSpacing: 0.6 }}>
           TU IDENTIDAD: {(identidad || 'Una persona constante').toUpperCase()} · META {meta} SESIONES POR SEMANA
         </p>
-        <p className="small mt-8" style={{ color: 'rgba(0,0,0,.68)' }}>
+        <p className="small mt-8 muted">
           {racha?.siguiente_titulo
             ? `${racha.sesiones_para_siguiente} sesiones para tu próximo título: ${racha.siguiente_titulo}.`
             : 'Sostén tu ritmo. Ya eres EVO.'}

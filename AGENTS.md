@@ -145,7 +145,7 @@ Un interruptor en Perfil (y el parámetro `?origen=1` en la URL) que superpone *
 
 ## 10. Datos de demostración (seed)
 
-Script `npm run seed` que cree: el usuario **Alex** (alex@evo.app / `Demo1234!`) con meta de 3 sesiones y hora 18:00; la compañera **Ana Martínez**; ~30 ejercicios en español (pecho, espalda, pierna, hombro, brazo, core con equipo: mancuernas, barra, polea, máquina, peso corporal); rutinas **Torso A** (6 ejercicios, 18 series) y **Pierna B**; **6 semanas de historial realista** (con progresión de cargas y algún PR) en `resumen_sesion` y `workout_logs`, de forma que la racha muestre 4 semanas y las gráficas se vean bien; mensajes y feed de ejemplo; y los 3 perfiles sintéticos de abandono para la demo.
+Script `npm run seed` que cree: el usuario **Alex** (alex@evo.app / `Demo1234!`) con meta de 3 sesiones y hora 18:00; la compañera **Ana Martínez**; **10 ejercicios** en español elegidos por ser los más fáciles de detectar con MediaPipe (hombro, brazo y pierna con equipo: mancuernas, barra, polea, máquina); rutinas **Torso A** (6 ejercicios, 18 series) y **Pierna B** (4 ejercicios); **6 semanas de historial realista** (con progresión de cargas y algún PR) en `resumen_sesion` y `workout_logs`, de forma que la racha muestre 4 semanas y las gráficas se vean bien; mensajes y feed de ejemplo; y los 3 perfiles sintéticos de abandono para la demo.
 
 ## 11. Estructura y entregables
 
@@ -271,5 +271,10 @@ Plan acordado con el usuario: trabajar en etapas y **pausar al final de cada una
 - [x] **Ajuste posterior · seed automático una sola vez.** *(completada: `ejecutarSeed({ soloSiVacio: true })` consulta `COUNT(*) FROM usuarios` y omite `limpiar()` si ya hay datos; el arranque automático usa esa opción; los reinicios de Render ya no borran sesiones, riesgo, premium ni fallos controlados; `npm run seed` directo sigue siendo destructivo; `npm run build` OK)*
   - **Decisión del usuario:** quiere que los datos queden seedeados una vez y que se conserven al recargar/reiniciar la app en Render.
   - Verificado en local: con datos existentes el arranque muestra `[Seed] ya existen datos; se omite el seed automático sin borrar nada.`; con la base vacía ejecuta el seed completo.
+
+- [x] **Ajuste posterior · rediseño Figma (bienvenida, cuenta y onboarding).** *(completada: bienvenida de 3 diapositivas con foto y puntos de paginación; acceso/registro/recuperación sin Google, Apple, Face ID ni envío real de correos; onboarding de 4 pasos con meta derivada de los días elegidos y pantalla de plan; Inicio con métricas, semana de entreno y rutinas recomendadas; Entrenar con selector “¿QUÉ TOCA HOY?”; migración idempotente en `usuarios` + tabla `planes`; seed con planes y perfiles demo con onboarding completo; `npm run build` OK)*
+  - **Decisiones del usuario:** no incluir el chip “Coach con IA” ni accesos sociales; conservar el verde oscuro actual; no alterar el contenido de rutinas (solo diseño); fotos locales en `client/public/img/` con los nombres indicados; mantener el nombre del usuario autenticado.
+  - **Simplificación:** la semana de entreno se deriva de `dias_entreno` y de las rutinas disponibles (sin tabla `usuario_rutina_dias`).
+  - Verificado con API real: registro nuevo → `onboarding_paso: 0`; `PUT /api/perfil` con los datos del onboarding → `onboarding_completo: 1`; `/api/inicio` devuelve `plan`, `semana` y `estadisticas`; datos temporales eliminados con `npm run seed`; `/health` = `tidb: true, mongodb: true`.
 
 **Siguiente acción:** hacer commit/push de este ajuste y aceptar la nueva versión de la PWA en el celular; no hay credenciales en el repositorio.

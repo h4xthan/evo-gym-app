@@ -386,7 +386,7 @@ export default function Perfil() {
             {premium ? 'ACTIVO' : 'SIMULADO'}
           </span>
         </div>
-        <h2 className="h2 mt-8" style={{ color: premium ? 'var(--text)' : 'var(--on-accent)' }}>
+        <h2 className="h2 mt-8">
           {premium ? 'TU PLAN PREMIUM ESTÁ ACTIVO' : 'MÁS ACOMPAÑAMIENTO, MISMA CALMA'}
         </h2>
         <p className="muted mt-8">
@@ -443,10 +443,10 @@ export default function Perfil() {
                 Provoca fallos reales de conexión y recupéralos para la demostración.
               </p>
               <div className="mt-8">
-                <span className={`pill ${fallas.tidb ? 'pill--on-dark' : 'pill--green'}`}>
+                <span className={`pill ${fallas.tidb ? 'pill--warn' : 'pill--green'}`}>
                   TiDB {fallas.tidb ? 'CAÍDA' : 'OK'}
                 </span>{' '}
-                <span className={`pill ${fallas.mongodb ? 'pill--on-dark' : 'pill--green'}`}>
+                <span className={`pill ${fallas.mongodb ? 'pill--warn' : 'pill--green'}`}>
                   MongoDB {fallas.mongodb ? 'CAÍDA' : 'OK'}
                 </span>
               </div>

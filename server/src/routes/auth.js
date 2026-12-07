@@ -20,6 +20,12 @@ function usuarioPublico(u) {
     dias_entreno: u.dias_entreno,
     hora_planificada: u.hora_planificada,
     identidad: u.identidad,
+    nivel_asignado: u.nivel_asignado,
+    franja_horaria: u.franja_horaria,
+    minutos_disponibles: u.minutos_disponibles,
+    recordatorio: Boolean(u.recordatorio),
+    onboarding_paso: u.onboarding_paso ?? 0,
+    onboarding_completo: Boolean(u.onboarding_completo),
     creado_en: u.creado_en,
   };
 }

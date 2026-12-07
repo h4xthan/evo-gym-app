@@ -157,3 +157,64 @@ export function IconTrophy(props) {
     </svg>
   );
 }
+
+export function IconCalendar(props) {
+  return (
+    <svg {...base} {...props}>
+      <rect x="3.5" y="5" width="17" height="16" rx="3" />
+      <path d="M8 3v4M16 3v4M3.5 10h17" />
+    </svg>
+  );
+}
+
+export function IconLock(props) {
+  return (
+    <svg {...base} {...props}>
+      <rect x="5" y="10.5" width="14" height="10" rx="2.5" />
+      <path d="M8 10.5V8a4 4 0 0 1 8 0v2.5" />
+    </svg>
+  );
+}
+
+export function IconMail(props) {
+  return (
+    <svg {...base} {...props}>
+      <rect x="3" y="5" width="18" height="14" rx="3" />
+      <path d="m4 7 8 6 8-6" />
+    </svg>
+  );
+}
+
+export function IconArrowRight(props) {
+  return (
+    <svg {...base} {...props}>
+      <path d="M5 12h14M13 6l6 6-6 6" />
+    </svg>
+  );
+}
+
+export function IconDumbbell(props) {
+  return (
+    <svg {...base} {...props}>
+      <path d="M6.5 8v8M9.5 9.5v5M14.5 9.5v5M17.5 8v8M3 10v4M21 10v4" />
+      <path d="M9.5 12h5" />
+    </svg>
+  );
+}
+
+export function IconEye(props) {
+  return (
+    <svg {...base} {...props}>
+      <path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12Z" />
+      <circle cx="12" cy="12" r="3" />
+    </svg>
+  );
+}
+
+export function IconFlame(props) {
+  return (
+    <svg {...base} {...props}>
+      <path d="M12 3c1 3-1 4.5-2.5 6C8 10.5 7 12 7 14a5 5 0 0 0 10 0c0-2-1-3.5-2-5-1.2 1-2 2-2 3.5-1.6-1-1.6-4-1-6.5Z" />
+    </svg>
+  );
+}

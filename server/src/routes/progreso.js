@@ -52,7 +52,7 @@ async function datosMongo(usuarioId) {
       .sort({ inicio: 1 })
       .lean()
       .exec();
-    const progreso = [];
+    const progresoPorEjercicio = new Map();
     const marcas = new Map();
     const hace28 = new Date(Date.now() - 28 * 86400000);
     const balance = new Map();
@@ -78,9 +78,10 @@ async function datosMongo(usuarioId) {
             fecha: log.inicio,
           });
         }
-        if (ex.nombre === 'Press inclinado') {
-          progreso.push({ fecha: log.inicio, kg: maxPeso });
+        if (!progresoPorEjercicio.has(ex.nombre)) {
+          progresoPorEjercicio.set(ex.nombre, []);
         }
+        progresoPorEjercicio.get(ex.nombre).push({ fecha: log.inicio, kg: maxPeso });
         if (new Date(log.inicio) >= hace28) {
           const volumen = completadas.reduce(
             (acc, s) => acc + Number(s.peso_kg) * Number(s.reps),
@@ -105,6 +106,13 @@ async function datosMongo(usuarioId) {
       .sort((a, b) => b.epley - a.epley)
       .slice(0, 4);
 
+    let ejercicioEvolucion = { nombre: null, puntos: [] };
+    for (const [nombre, puntos] of progresoPorEjercicio.entries()) {
+      if (puntos.length > ejercicioEvolucion.puntos.length) {
+        ejercicioEvolucion = { nombre, puntos };
+      }
+    }
+
     const metricas = await MetricaCorporal.find({ usuario_id: usuarioId })
       .sort({ fecha: 1 })
       .lean()
@@ -124,7 +132,10 @@ async function datosMongo(usuarioId) {
       : null;
 
     return {
-      progreso: progreso.slice(-8),
+      ejercicio: {
+        nombre: ejercicioEvolucion.nombre,
+        puntos: ejercicioEvolucion.puntos.slice(-8),
+      },
       prs,
       balance: bodyBalance,
       peso,
@@ -144,12 +155,12 @@ router.get(
     res.json({
       volumen,
       ejercicio: {
-        nombre: 'Press inclinado',
-        puntos: datos?.progreso || [],
-        mejor: datos?.progreso?.length
+        nombre: datos?.ejercicio?.nombre || '',
+        puntos: datos?.ejercicio?.puntos || [],
+        mejor: datos?.ejercicio?.puntos?.length
           ? {
-              desde: datos.progreso[0].kg,
-              hasta: datos.progreso[datos.progreso.length - 1].kg,
+              desde: datos.ejercicio.puntos[0].kg,
+              hasta: datos.ejercicio.puntos[datos.ejercicio.puntos.length - 1].kg,
             }
           : null,
       },
