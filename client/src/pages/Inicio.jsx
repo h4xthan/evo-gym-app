@@ -80,103 +80,57 @@ export default function Inicio() {
     <AppLayout>
       <div className="page-header__top">
         <Logo size={26} />
-        <span className="tiny" style={{ color: '#7f7f7f' }}>
-          {fechaLarga()}
-        </span>
+        <span className="pill pill--green">{sesiones}/{meta}</span>
       </div>
 
-      <header className="page-header">
-        <Eyebrow>
-          {saludo()}, {primerNombre(usuario?.nombre)}
-        </Eyebrow>
-        <h1 className="h1">SIGUE SUMANDO</h1>
-        <p className="muted">La constancia se construye a tu ritmo.</p>
+      <header className="page-header" style={{ marginBottom: 14 }}>
+        <p className="eyebrow">{saludo()}, {primerNombre(usuario?.nombre)}</p>
+        <h1 className="h1" style={{ fontSize: 30 }}>SIGUE SUMANDO</h1>
       </header>
 
-      <Card>
+      <Card className="card--tight">
         <div className="row between">
-          <Eyebrow>RACHA FLEXIBLE</Eyebrow>
+          <span className="card-title">RACHA</span>
           <span className="pill">{racha?.en_pausa ? 'En pausa' : 'Activa'}</span>
         </div>
         <div className="streak-big mt-8">
           <span className="streak-big__num">{String(racha?.racha_actual || 0).padStart(2, '0')}</span>
           <span className="streak-big__label">SEMANAS</span>
         </div>
-        <div className="small mb-8" style={{ color: '#b9b9b9' }}>
-          Meta semanal · {sesiones} de {meta} sesiones
-        </div>
-        <ProgressBar value={(sesiones / meta) * 100} />
-        <p className="tiny mt-8" style={{ color: '#8f8f8f' }}>
-          {racha?.gracia_disponible
-            ? '1 día de gracia disponible esta semana'
-            : 'Día de gracia usado · cada paso cuenta igual'}
-        </p>
+        <ProgressBar value={(sesiones / meta) * 100} label="Meta semanal" />
+        <p className="tiny mt-8 muted">{racha?.gracia_disponible ? '1 día de gracia disponible.' : 'Gracia usada esta semana.'}</p>
         <Origen tidb={['rachas']} mongo={['eventos_comportamiento']} />
       </Card>
 
-      <Card>
-        <Eyebrow>IDENTIDAD</Eyebrow>
-        <h2 className="h2 mt-8" style={{ color: 'var(--evo-green)' }}>
-          {titulo}
-        </h2>
-        <p className="tiny mt-8" style={{ color: '#8f8f8f', letterSpacing: 0.6 }}>
-          TU IDENTIDAD: {(usuario?.identidad || 'Una persona constante').toUpperCase()}
-        </p>
-        <p className="muted mt-8">
-          {siguiente
-            ? `${racha?.sesiones_para_siguiente || 0} sesiones para tu próximo título · ${siguiente}`
-            : 'Ya eres EVO. Sostén tu ritmo.'}
-        </p>
-        <div className="mt-12">
-          <ProgressBar value={progresoIdentidad} />
-        </div>
+      <Card className="card--tight">
+        <span className="card-title">IDENTIDAD</span>
+        <h2 className="h2 mt-8" style={{ color: 'var(--accent-text)' }}>{titulo}</h2>
+        <p className="muted mt-8">{siguiente ? `${racha?.sesiones_para_siguiente || 0} sesiones para ${siguiente}.` : 'Ya eres EVO.'}</p>
+        <div className="mt-12"><ProgressBar value={progresoIdentidad} /></div>
         <Origen tidb={['titulos', 'hitos']} />
       </Card>
 
-      <Card>
-        <Eyebrow>ENTRENAMIENTO DE HOY</Eyebrow>
-        <div className="row between mt-8">
-          <h2 className="h2">{entrenamiento?.nombre || 'Tu sesión'}</h2>
-          <Button
-            size="sm"
-            disabled={!entrenamiento}
-            onClick={() => navigate(`/entrenar?rutina=${entrenamiento?.id || ''}`)}
-          >
-            ENTRENAR
-          </Button>
+      <Card className="card--tight">
+        <div className="row between" style={{ alignItems: 'flex-start', gap: 12 }}>
+          <div>
+            <span className="card-title">HOY</span>
+            <h2 className="h2 mt-8">{entrenamiento?.nombre || 'Tu sesión'}</h2>
+            <p className="muted mt-8">{entrenamiento ? `${entrenamiento.total_ejercicios} ejercicios · ${entrenamiento.total_series} series` : 'Crea una rutina para empezar.'}</p>
+          </div>
+          <Button size="sm" disabled={!entrenamiento} onClick={() => navigate(`/entrenar?rutina=${entrenamiento?.id || ''}`)}>EMPEZAR</Button>
         </div>
-        <p className="muted mt-8">
-          {entrenamiento
-            ? `${entrenamiento.total_ejercicios} ejercicios · ${entrenamiento.total_series} series`
-            : 'Sin rutina todavía. Crea una en Rutinas.'}
-        </p>
-        {entrenamiento && (
-          <button
-            type="button"
-            className="btn btn--text mt-12"
-            onClick={() => navigate(`/entrenar?rutina=${entrenamiento.id}&minima=1`)}
-          >
-            o sesión mínima de 10 min
-          </button>
-        )}
+        {entrenamiento && <button type="button" className="btn btn--text mt-12" onClick={() => navigate(`/entrenar?rutina=${entrenamiento.id}&minima=1`)}>Sesión de 10 min</button>}
         <Origen tidb={['rutinas', 'rutina_ejercicios', 'ejercicios']} mongo={['workout_logs']} />
       </Card>
 
-      <Card>
+      <Card className="card--tight">
         <div className="row between">
-          <span className="card-title">NUTRICIÓN HOY</span>
-          <span className="pill">EJEMPLO</span>
+          <span className="card-title">NUTRICIÓN</span>
+          <span className="pill">Ejemplo</span>
         </div>
         <div className="nutrition mt-8">
-          <div className="nutrition__value">
-            1,840 <span className="small" style={{ color: '#8b8b8b', fontStyle: 'normal' }}>/ 2,200 kcal</span>
-          </div>
+          <div className="nutrition__value">1,840 <span className="small muted">/ 2,200 kcal</span></div>
           <ProgressBar value={84} tone="soft" />
-          <div className="row gap-8" style={{ flexWrap: 'wrap' }}>
-            <span className="pill">148 g proteína</span>
-            <span className="pill">C: 190 g</span>
-            <span className="pill">G: 58 g</span>
-          </div>
         </div>
       </Card>
 
@@ -211,33 +165,15 @@ export default function Inicio() {
         <Card className="card--highlight">
           <div className="row between">
             <div className="row">
-              <span className="avatar" style={{ width: 40, height: 40, fontSize: 15 }}>
-                {primerNombre(companero.nombre)[0]}
-              </span>
+              <span className="avatar" style={{ width: 40, height: 40, fontSize: 15, background: 'var(--on-accent)', color: 'var(--accent)' }}>{primerNombre(companero.nombre)[0]}</span>
               <div>
-                <div className="card-title" style={{ color: '#000' }}>
-                  {companero.consentimiento
-                    ? companero.entreno_hoy
-                      ? `${primerNombre(companero.nombre).toUpperCase()} YA ENTRENÓ HOY ✓`
-                      : `${primerNombre(companero.nombre).toUpperCase()} AÚN NO ENTRENA HOY`
-                    : `${primerNombre(companero.nombre).toUpperCase()} ES TU COMPAÑERO`}
-                </div>
-                <div className="tiny mt-8" style={{ color: 'rgba(0,0,0,.62)' }}>
-                  {companero.consentimiento
-                    ? companero.entreno_hoy
-                      ? 'Mándale un mensaje de ánimo'
-                      : 'Un mensaje suma'
-                    : 'Comparte su actividad cuando lo autorice'}
+                <div className="card-title" style={{ color: 'var(--on-accent)' }}>{primerNombre(companero.nombre).toUpperCase()}</div>
+                <div className="tiny mt-8" style={{ color: 'color-mix(in srgb, var(--on-accent) 72%, transparent)' }}>
+                  {companero.consentimiento ? (companero.entreno_hoy ? 'Ya entrenó hoy' : 'Un mensaje suma') : 'Tu compañero EVO'}
                 </div>
               </div>
             </div>
-            <button
-              type="button"
-              className="icon-btn"
-              style={{ background: '#000', color: 'var(--evo-green)' }}
-              onClick={() => navigate('/companero')}
-              aria-label="Ir a compañero"
-            >
+            <button type="button" className="icon-btn" style={{ background: 'var(--on-accent)', color: 'var(--accent)' }} onClick={() => navigate('/companero')} aria-label="Ir a compañero">
               <IconMessage />
             </button>
           </div>
@@ -245,22 +181,13 @@ export default function Inicio() {
         </Card>
       )}
 
-      <div className="section-label">
-        <span>¿POCO TIEMPO HOY?</span>
-        <span>10 MIN</span>
-      </div>
-      <Card className="card--tight">
-        <p className="small" style={{ color: '#c9c9c9' }}>
-          Una sesión corta también cuenta. Reduce a lo esencial y mantén tu racha.
-        </p>
-        <button type="button" className="link-row" onClick={() => navigate('/entrenar?minima=1')}>
-          <span>Empezar sesión mínima</span>
-          <span className="arrow">
-            <IconChevron />
-          </span>
-        </button>
-        <Origen tidb={['rutina_ejercicios']} mongo={['workout_logs']} />
-      </Card>
+      <button type="button" className="link-row card" onClick={() => navigate('/entrenar?minima=1')} style={{ textAlign: 'left' }}>
+        <div>
+          <div className="card-title">¿POCO TIEMPO?</div>
+          <div className="muted mt-8">Sesión corta de 10 min.</div>
+        </div>
+        <span className="arrow"><IconChevron /></span>
+      </button>
 
       {data.feed?.length > 0 && (
         <>

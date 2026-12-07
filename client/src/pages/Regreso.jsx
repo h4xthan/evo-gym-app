@@ -116,7 +116,7 @@ export default function Regreso() {
 
       <Card>
         <Eyebrow>VUELTA SUAVE · 65% DE TU CARGA HABITUAL</Eyebrow>
-        <p className="tiny mt-8" style={{ color: '#8d8d8d' }}>
+        <p className="tiny mt-8 muted" style={{}}>
           Sesión estimada: {plan.duracion_estimada || 10} minutos
         </p>
         <div className="mt-8">
@@ -185,7 +185,7 @@ export default function Regreso() {
             </button>
             <div className="center">
               <div className="counter__value">{String(meta).padStart(2, '0')}</div>
-              <div className="tiny upper" style={{ color: '#999' }}>
+              <div className="tiny upper muted" style={{}}>
                 sesiones / semana
               </div>
             </div>

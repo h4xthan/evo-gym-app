@@ -1,7 +1,7 @@
 export const SENSACIONES = [
-  { id: 'estimulo', etiqueta: 'ESTÍMULO', color: '#AFFA01' },
+  { id: 'estimulo', etiqueta: 'ESTÍMULO', color: 'var(--accent)' },
   { id: 'dolor', etiqueta: 'DOLOR', color: '#FFFFFF' },
-  { id: 'tension', etiqueta: 'TENSIÓN', color: '#CFED89' },
+  { id: 'tension', etiqueta: 'TENSIÓN', color: 'var(--accent-soft)' },
 ];
 
 export const ZONAS_CUERPO = [

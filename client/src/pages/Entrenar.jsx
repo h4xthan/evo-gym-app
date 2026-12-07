@@ -478,13 +478,13 @@ export default function Entrenar() {
         <div className="row between">
           <div className="grow">
             <div className="routine-row__name">{r.nombre}</div>
-            <div className="tiny mt-8" style={{ color: '#8b8b8b' }}>
+            <div className="tiny mt-8 muted" style={{}}>
               {r.descripcion || 'Tu plan de entrenamiento'}
             </div>
           </div>
           <span className="pill">{esPredeterminada(r) ? 'EVO' : 'MÍA'}</span>
         </div>
-        <p className="tiny mt-8" style={{ color: '#8c8c8c' }}>
+        <p className="tiny mt-8 muted" style={{}}>
           {totalEjercicios(r)} ejercicios · {totalSeries(r)} series
         </p>
         <Button
@@ -590,7 +590,7 @@ export default function Entrenar() {
                 >
                   <div>
                     <div className="exercise-row__name">{e.nombre}</div>
-                    <div className="tiny mt-8" style={{ color: '#808080' }}>
+                    <div className="tiny mt-8 muted" style={{}}>
                       {e.grupo_muscular} · {e.equipo}
                     </div>
                   </div>
@@ -606,7 +606,7 @@ export default function Entrenar() {
                   <div key={`${e.ejercicio_id}-${idx}`} className="new-set-row">
                     <div className="grow">
                       <div className="exercise-row__name">{e.nombre}</div>
-                      <div className="tiny" style={{ color: '#808080' }}>
+                      <div className="tiny mt-8 muted" style={{}}>
                         {e.grupo_muscular} · {e.equipo}
                       </div>
                     </div>
@@ -687,7 +687,7 @@ export default function Entrenar() {
         <div className="mt-12">
           <ProgressBar value={totalSeriesSesion ? (completadas / totalSeriesSesion) * 100 : 0} />
         </div>
-        <p className="tiny mt-8" style={{ color: '#8c8c8c' }}>
+        <p className="tiny mt-8 muted" style={{}}>
           {completadas} de {totalSeriesSesion} series completadas ·{' '}
           {numero(visibles.reduce((a, e) => a + e.series.length, 0))} planificadas
         </p>
@@ -770,7 +770,7 @@ export default function Entrenar() {
 
       <Card className="rest-timer">
         <div>
-          <div className="tiny upper" style={{ color: '#9fbf60', letterSpacing: 1 }}>
+          <div className="tiny upper" style={{ color: 'var(--accent-text)', letterSpacing: 1 }}>
             DESCANSO
           </div>
           <div className="rest-timer__value">{cronometro(descanso)}</div>

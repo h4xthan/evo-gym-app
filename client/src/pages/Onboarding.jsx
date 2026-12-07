@@ -114,7 +114,7 @@ export default function Onboarding() {
         <SystemBanner />
         <div className="page-header__top">
           <Logo size={24} />
-          <span className="tiny" style={{ color: '#777' }}>
+          <span className="tiny muted" style={{}}>
             {paso + 1} / 3
           </span>
         </div>
@@ -177,7 +177,7 @@ export default function Onboarding() {
                 </button>
                 <div className="center">
                   <div className="counter__value">{String(meta).padStart(2, '0')}</div>
-                  <div className="tiny upper" style={{ color: '#999' }}>
+                  <div className="tiny upper muted" style={{}}>
                     sesiones / semana
                   </div>
                 </div>

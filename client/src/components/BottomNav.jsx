@@ -15,7 +15,11 @@ export default function BottomNav() {
       {items.map((item) => {
         if (item.central) {
           return (
-            <NavLink key={item.to} to={item.to} className="nav-item nav-item--central">
+            <NavLink
+              key={item.to}
+              to={item.to}
+              className={({ isActive }) => `nav-item nav-item--central ${isActive ? 'nav-item--active' : ''}`}
+            >
               <span className="nav-center">
                 <IconPlus />
               </span>

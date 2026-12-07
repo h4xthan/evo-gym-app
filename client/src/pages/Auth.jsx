@@ -110,92 +110,47 @@ export default function Auth() {
 
   return (
     <div className="app-shell">
-      <div className="app-content" style={{ paddingTop: 'calc(34px + var(--safe-top))' }}>
+      <div className="app-content auth-shell" style={{ paddingTop: 'calc(28px + var(--safe-top))' }}>
         <SystemBanner />
-        <Logo size={28} />
-        <div className="page-header" style={{ marginTop: 30 }}>
-          <span className="eyebrow">TU CUENTA · EVO</span>
-          <h1 className="h1">{modo === 'login' ? 'BIENVENIDO DE VUELTA' : 'CREA TU CUENTA'}</h1>
-          <p className="muted">
-            {modo === 'login'
-              ? 'Entra para retomar tu constancia de esta semana.'
-              : 'Un lugar para entrenar sin presión y volver cuando lo necesites.'}
-          </p>
+        <div className="auth-top">
+          <Logo size={28} />
+          <button type="button" className="link-btn" onClick={() => navigate('/')}>Inicio</button>
+        </div>
+
+        <div className="page-header" style={{ marginTop: 10 }}>
+          <h1 className="auth-title">{modo === 'login' ? 'Entrar' : 'Crear cuenta'}</h1>
+          <p className="muted">{modo === 'login' ? 'Continúa tu ritmo.' : 'Empieza simple.'}</p>
         </div>
 
         <form className="card" onSubmit={onSubmit}>
           {modo === 'registro' && (
-            <Field label="TU NOMBRE">
-              <Input
-                value={nombre}
-                onChange={(e) => setNombre(e.target.value)}
-                placeholder="Alex Rivera"
-                autoComplete="name"
-                required
-              />
+            <Field label="NOMBRE">
+              <Input value={nombre} onChange={(e) => setNombre(e.target.value)} placeholder="Tu nombre" autoComplete="name" required />
             </Field>
           )}
           <Field label="CORREO">
-            <Input
-              type="email"
-              value={email}
-              onChange={(e) => setEmail(e.target.value)}
-              placeholder="alex@evo.app"
-              autoComplete="email"
-              required
-            />
+            <Input type="email" value={email} onChange={(e) => setEmail(e.target.value)} placeholder="correo@ejemplo.com" autoComplete="email" required />
           </Field>
-          <Field label="CONTRASEÑA" hint={modo === 'registro' ? 'Mínimo 8 caracteres.' : undefined}>
-            <Input
-              type="password"
-              value={password}
-              onChange={(e) => setPassword(e.target.value)}
-              placeholder="••••••••"
-              autoComplete={modo === 'login' ? 'current-password' : 'new-password'}
-              minLength={8}
-              required
-            />
+          <Field label="CONTRASEÑA">
+            <Input type="password" value={password} onChange={(e) => setPassword(e.target.value)} placeholder="••••••••" autoComplete={modo === 'login' ? 'current-password' : 'new-password'} minLength={8} required />
           </Field>
-          {error && (
-            <p className="small mb-12" role="alert" style={{ color: 'var(--evo-green-40)' }}>
-              {error}
-            </p>
-          )}
+          {error && <p className="small mb-12" role="alert" style={{ color: 'var(--danger)' }}>{error}</p>}
           <Button type="submit" size="lg" disabled={cargando}>
-            {cargando ? 'UN MOMENTO…' : modo === 'login' ? 'ENTRAR' : 'CREAR CUENTA'}
+            {cargando ? '...' : modo === 'login' ? 'ENTRAR' : 'CREAR CUENTA'}
           </Button>
           <div className="center mt-12">
-            <button
-              type="button"
-              className="btn btn--text"
-              onClick={() => {
-                setModo(modo === 'login' ? 'registro' : 'login');
-                setError('');
-              }}
-            >
-              {modo === 'login' ? '¿Aún no tienes cuenta? Crear una' : 'Ya tengo cuenta · Entrar'}
+            <button type="button" className="btn btn--text" onClick={() => { setModo(modo === 'login' ? 'registro' : 'login'); setError(''); }}>
+              {modo === 'login' ? 'Crear cuenta' : 'Ya tengo cuenta'}
             </button>
           </div>
         </form>
 
-        <div className="section-label">
-          <span>DEMO RÁPIDA</span>
-          <span>USUARIOS SEMBRADOS</span>
-        </div>
+        <div className="divider"><span>demo rápida</span></div>
         <div className="grid-3">
-          <Button variant="secondary" size="sm" disabled={cargando} onClick={() => demo('constante')}>
-            Constante
-          </Button>
-          <Button variant="secondary" size="sm" disabled={cargando} onClick={() => demo('enfriandose')}>
-            Enfriándose
-          </Button>
-          <Button variant="secondary" size="sm" disabled={cargando} onClick={() => demo('ausente')}>
-            Ausente
-          </Button>
+          <Button variant="secondary" size="sm" disabled={cargando} onClick={() => demo('constante')}>Alex</Button>
+          <Button variant="secondary" size="sm" disabled={cargando} onClick={() => demo('enfriandose')}>Luis</Button>
+          <Button variant="secondary" size="sm" disabled={cargando} onClick={() => demo('ausente')}>Sofía</Button>
         </div>
-        <p className="account-note">
-          Cuenta principal de la demo: <strong>alex@evo.app</strong> · <strong>Demo1234!</strong>
-        </p>
       </div>
     </div>
   );

@@ -25,21 +25,21 @@ function BodyFigure({ balance }) {
   };
   return (
     <svg width="86" height="168" viewBox="0 0 86 168" aria-label="Balance muscular">
-      <circle cx="43" cy="16" r="12" fill="#2f2f2f" />
+      <circle cx="43" cy="16" r="12" fill="var(--surface-2)" />
       <rect x="33" y="30" width="20" height="6" rx="3" fill={color('hombro')} />
-      <rect x="26" y="38" width="34" height="34" rx="9" fill="#2f2f2f" />
+      <rect x="26" y="38" width="34" height="34" rx="9" fill="var(--surface-2)" />
       <rect x="34" y="42" width="18" height="13" rx="5" fill={color('pecho')} />
       <rect x="35" y="58" width="16" height="14" rx="5" fill={color('core')} />
       <rect x="12" y="40" width="11" height="34" rx="5" fill={color('brazo')} />
       <rect x="63" y="40" width="11" height="34" rx="5" fill={color('brazo')} />
-      <rect x="15" y="76" width="9" height="30" rx="4" fill="#2f2f2f" />
-      <rect x="62" y="76" width="9" height="30" rx="4" fill="#2f2f2f" />
+      <rect x="15" y="76" width="9" height="30" rx="4" fill="var(--surface-2)" />
+      <rect x="62" y="76" width="9" height="30" rx="4" fill="var(--surface-2)" />
       <rect x="30" y="74" width="11" height="42" rx="5" fill={color('pierna')} />
       <rect x="45" y="74" width="11" height="42" rx="5" fill={color('pierna')} />
       <rect x="30" y="118" width="11" height="42" rx="5" fill={color('pierna')} />
       <rect x="45" y="118" width="11" height="42" rx="5" fill={color('pierna')} />
-      <rect x="27" y="158" width="16" height="6" rx="3" fill="#2f2f2f" />
-      <rect x="43" y="158" width="16" height="6" rx="3" fill="#2f2f2f" />
+      <rect x="27" y="158" width="16" height="6" rx="3" fill="var(--surface-2)" />
+      <rect x="43" y="158" width="16" height="6" rx="3" fill="var(--surface-2)" />
     </svg>
   );
 }
@@ -68,13 +68,13 @@ function LineChart({ puntos }) {
           x2={width}
           y1={pad + (i * (height - pad * 2)) / 3}
           y2={pad + (i * (height - pad * 2)) / 3}
-          stroke="#262626"
+          stroke="var(--border)"
           strokeWidth="1"
         />
       ))}
-      <polyline points={points} fill="none" stroke="#affa01" strokeWidth="2.5" strokeLinejoin="round" />
+      <polyline points={points} fill="none" stroke="var(--accent)" strokeWidth="2.5" strokeLinejoin="round" />
       {coords.map((c, i) => (
-        <circle key={i} cx={c.x} cy={c.y} r="3.5" fill="#affa01" />
+        <circle key={i} cx={c.x} cy={c.y} r="3.5" fill="var(--accent)" />
       ))}
     </svg>
   );
@@ -164,7 +164,7 @@ export default function Progreso() {
             {variacion}%
           </span>
         </div>
-        <p className="tiny mt-8" style={{ color: '#8d8d8d' }}>
+        <p className="tiny mt-8 muted" style={{}}>
           Volumen en kg · 4 semanas
         </p>
         <div className="bar-chart">
@@ -179,7 +179,7 @@ export default function Progreso() {
             </div>
           ))}
         </div>
-        <p className="tiny mt-12" style={{ color: '#9c9c9c' }}>
+        <p className="tiny mt-12 muted" style={{}}>
           {variacion >= 0
             ? `Tu volumen subió ${variacion}% en las últimas 4 semanas.`
             : `Esta semana bajó ${Math.abs(variacion)}%. Retomar también cuenta.`}
@@ -196,7 +196,7 @@ export default function Progreso() {
             </span>
           )}
         </div>
-        <p className="tiny mt-8" style={{ color: '#8d8d8d' }}>
+        <p className="tiny mt-8 muted" style={{}}>
           Mejor serie por sesión
         </p>
         {data.ejercicio?.puntos?.length ? (
@@ -224,7 +224,7 @@ export default function Progreso() {
             <div className="pr-row" key={r.nombre}>
               <div>
                 <div className="pr-row__name">{r.nombre}</div>
-                <div className="tiny" style={{ color: '#7f7f7f' }}>
+                <div className="tiny muted" style={{}}>
                   {r.grupo_muscular} · {fechaCorta(r.fecha)}
                 </div>
               </div>
@@ -252,7 +252,7 @@ export default function Progreso() {
                       style={{ width: `${(b.porcentaje / mayorBalance) * 100}%` }}
                     />
                   </div>
-                  <span style={{ color: '#9a9a9a' }}>{b.porcentaje}%</span>
+                  <span className="tiny mt-12 muted" style={{}}>{b.porcentaje}%</span>
                 </div>
               ))}
             </div>

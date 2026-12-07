@@ -4,10 +4,10 @@ import { AppLayout } from '../components/Layout.jsx';
 import Logo from '../components/Logo.jsx';
 import Origen from '../components/Origen.jsx';
 import TecnicaHistorial from '../components/TecnicaHistorial.jsx';
-import { Button, Card, Eyebrow, Toggle } from '../components/ui.jsx';
+import { Button, Card, Eyebrow, ThemeToggle, Toggle } from '../components/ui.jsx';
 import { IconChevron, IconTrophy } from '../components/Icons.jsx';
 import { api } from '../lib/api.js';
-import { fechaCorta, primerNombre } from '../lib/format.js';
+import { fechaCorta } from '../lib/format.js';
 import { useAuth } from '../context/AuthContext.jsx';
 import { useUi } from '../context/UiContext.jsx';
 
@@ -31,7 +31,7 @@ function iniciales(nombre = '') {
 export default function Perfil() {
   const navigate = useNavigate();
   const { usuario, cerrarSesion, cambiarDemo, refrescar } = useAuth();
-  const { mostrarAviso, origen, setOrigen, consultarSalud } = useUi();
+  const { mostrarAviso, origen, setOrigen, consultarSalud, tema, setTema } = useUi();
   const [data, setData] = useState(() => {
     try {
       return JSON.parse(localStorage.getItem('evo-perfil') || 'null');
@@ -229,7 +229,7 @@ export default function Perfil() {
           <h1 className="h1" style={{ fontSize: 25, margin: 0 }}>
             {u.nombre}
           </h1>
-          <p className="tiny mt-8" style={{ color: '#8b8b8b' }}>
+          <p className="tiny mt-8 muted" style={{}}>
             {u.email}
           </p>
           <div className="row mt-8" style={{ flexWrap: 'wrap' }}>
@@ -278,7 +278,7 @@ export default function Perfil() {
           ))}
         </div>
         {(titulos || []).length > 0 && (
-          <p className="tiny mt-8" style={{ color: '#8c8c8c' }}>
+          <p className="tiny mt-8 muted" style={{}}>
             Último hito: {titulos[titulos.length - 1].nombre} · {fechaCorta(titulos[titulos.length - 1].fecha)}
           </p>
         )}
@@ -289,6 +289,13 @@ export default function Perfil() {
         <span>AJUSTES</span>
       </div>
       <Card>
+        <div className="settings-row" style={{ display: 'block' }}>
+          <div style={{ marginBottom: 10 }}>
+            <div className="settings-row__title">Apariencia</div>
+            <div className="settings-row__sub">Elige claro, oscuro o automático.</div>
+          </div>
+          <ThemeToggle value={tema} onChange={setTema} />
+        </div>
         <div className="settings-row">
           <div>
             <div className="settings-row__title">Notificaciones</div>
@@ -379,7 +386,7 @@ export default function Perfil() {
             {premium ? 'ACTIVO' : 'SIMULADO'}
           </span>
         </div>
-        <h2 className="h2 mt-8" style={{ color: premium ? '#fff' : '#000' }}>
+        <h2 className="h2 mt-8" style={{ color: premium ? 'var(--text)' : 'var(--on-accent)' }}>
           {premium ? 'TU PLAN PREMIUM ESTÁ ACTIVO' : 'MÁS ACOMPAÑAMIENTO, MISMA CALMA'}
         </h2>
         <p className="muted mt-8">

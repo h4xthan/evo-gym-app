@@ -120,7 +120,7 @@ export default function Rutinas() {
     <AppLayout>
       <div className="page-header__top">
         <Logo size={26} />
-        <span className="tiny" style={{ color: '#7f7f7f' }}>
+        <span className="tiny muted" style={{}}>
           {rutinas.length} rutinas
         </span>
       </div>
@@ -188,7 +188,7 @@ export default function Rutinas() {
         <Card key={r.id} className="card--tight">
           <div
             className="routine-row"
-            style={{ borderBottom: abierta === r.id ? '1px solid #262626' : 'none' }}
+            style={{ borderBottom: abierta === r.id ? '1px solid var(--border)' : 'none' }}
             onClick={() => setAbierta(abierta === r.id ? null : r.id)}
             role="button"
             tabIndex={0}
@@ -196,7 +196,7 @@ export default function Rutinas() {
           >
             <div>
               <div className="routine-row__name">{r.nombre}</div>
-              <div className="tiny mt-8" style={{ color: '#8b8b8b' }}>
+              <div className="tiny mt-8 muted" style={{}}>
                 {r.total_ejercicios} ejercicios · {r.total_series} series
               </div>
             </div>
@@ -210,7 +210,7 @@ export default function Rutinas() {
                 <div key={e.ejercicio_id} className="exercise-row">
                   <div>
                     <div className="exercise-row__name">{e.nombre}</div>
-                    <div className="tiny mt-8" style={{ color: '#808080' }}>
+                    <div className="tiny mt-8 muted" style={{}}>
                       {e.grupo_muscular} · {e.equipo} · {e.series_objetivo} × {e.reps_objetivo}
                     </div>
                   </div>
@@ -240,7 +240,7 @@ export default function Rutinas() {
           <div key={`${e.id}-${e.nombre}`} className="exercise-row">
             <div>
               <div className="exercise-row__name">{e.nombre}</div>
-              <div className="tiny mt-8" style={{ color: '#808080' }}>
+              <div className="tiny mt-8 muted" style={{}}>
                 {e.grupo_muscular} · {e.equipo}
                 {e.categoria === 'personalizado' ? ' · Personalizado' : ''}
               </div>

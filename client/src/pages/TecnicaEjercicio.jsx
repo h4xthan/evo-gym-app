@@ -60,12 +60,12 @@ function dibujar(video, canvas, resultado) {
   const util = new DrawingUtils(ctx);
   for (const landmarks of resultado?.landmarks || []) {
     util.drawConnectors(landmarks, PoseLandmarker.POSE_CONNECTIONS, {
-      color: '#AFFA01',
+      color: 'var(--accent)',
       lineWidth: 3,
     });
     util.drawLandmarks(landmarks, {
-      color: '#FFFFFF',
-      fillColor: '#AFFA01',
+      color: 'var(--text)',
+      fillColor: 'var(--accent)',
       radius: 3,
     });
   }

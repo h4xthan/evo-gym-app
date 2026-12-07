@@ -1,0 +1,60 @@
+:root,
+[data-theme="light"] {
+  --bg: #FFFFFF;
+  --surface: #F3F4F3;
+  --surface-2: #E8EBE8;
+  --border: #E0E4E0;
+  --text: #111411;
+  --text-muted: #5B635C;
+  --accent: #238C3F;
+  --on-accent: #FFFFFF;
+  --accent-text: #186D30;
+  --accent-soft: #E2F4E5;
+  --accent-border: #1F7D38;
+  --warn: #B26A00;
+  --on-media: #FFFFFF;
+  --radius: 16px;
+  --danger: #B3261E;
+  --danger-soft: #FDEBEC;
+  --info: #1E5A7A;
+  --info-soft: #E7F3F9;
+  color-scheme: light;
+
+  /* aliases for existing code during migration */
+  --evo-black: var(--bg);
+  --evo-black-88: var(--surface);
+  --evo-green: var(--accent);
+  --evo-green-40: var(--accent-soft);
+  --evo-white: var(--text);
+  --muted: var(--text-muted);
+  --line: var(--border);
+}
+
+[data-theme="dark"] {
+  --bg: #1A1A1A;
+  --surface: #242424;
+  --surface-2: #2F2F2F;
+  --border: #3A3A3A;
+  --text: #F5F6F5;
+  --text-muted: #A8AEA9;
+  --accent: #35A852;
+  --on-accent: #08160B;
+  --accent-text: #63D87A;
+  --accent-soft: #19301E;
+  --accent-border: #35A852;
+  --warn: #F2B25A;
+  --on-media: #FFFFFF;
+  --danger: #FFB4AB;
+  --danger-soft: #3A2322;
+  --info: #9DD2EC;
+  --info-soft: #1F2D35;
+  color-scheme: dark;
+
+  --evo-black: var(--bg);
+  --evo-black-88: var(--surface);
+  --evo-green: var(--accent);
+  --evo-green-40: var(--accent-soft);
+  --evo-white: var(--text);
+  --muted: var(--text-muted);
+  --line: var(--border);
+}

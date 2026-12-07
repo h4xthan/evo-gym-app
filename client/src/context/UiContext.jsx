@@ -1,6 +1,22 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react';
 
 const UiContext = createContext(null);
+const THEME_KEY = 'evo-theme';
+
+function leerTema() {
+  const saved = localStorage.getItem(THEME_KEY);
+  return saved === 'dark' || saved === 'light' || saved === 'auto' ? saved : 'light';
+}
+
+function temaSistema() {
+  return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+}
+
+function aplicarTema(resuelto) {
+  document.documentElement.dataset.theme = resuelto;
+  const meta = document.querySelector('meta[name="theme-color"]');
+  if (meta) meta.setAttribute('content', resuelto === 'dark' ? '#1A1A1A' : '#FFFFFF');
+}
 
 export function UiProvider({ children }) {
   const [toast, setToast] = useState(null);
@@ -8,11 +24,14 @@ export function UiProvider({ children }) {
   const [degradado, setDegradado] = useState(false);
   const [baseCaida, setBaseCaida] = useState(null);
   const [online, setOnline] = useState(navigator.onLine);
+  const [tema, setTemaState] = useState(leerTema);
+  const [temaSistemaActual, setTemaSistemaActual] = useState(temaSistema);
   const [origen, setOrigenState] = useState(() => {
     const params = new URLSearchParams(window.location.search);
     return params.get('origen') === '1' || localStorage.getItem('evo-origen') === '1';
   });
   const timer = useRef(null);
+  const temaResuelto = tema === 'auto' ? temaSistemaActual : tema;
 
   const mostrarAviso = useCallback((mensaje, tipo = 'info') => {
     setToast({ mensaje, tipo, id: Date.now() });
@@ -40,6 +59,24 @@ export function UiProvider({ children }) {
   const setOrigen = useCallback((valor) => {
     setOrigenState(valor);
     localStorage.setItem('evo-origen', valor ? '1' : '0');
+  }, []);
+
+  const setTema = useCallback((valor) => {
+    const next = valor === 'dark' || valor === 'auto' ? valor : 'light';
+    setTemaState(next);
+    localStorage.setItem(THEME_KEY, next);
+  }, []);
+
+  useEffect(() => {
+    aplicarTema(temaResuelto);
+  }, [temaResuelto]);
+
+  useEffect(() => {
+    const media = window.matchMedia('(prefers-color-scheme: dark)');
+    const onChange = () => setTemaSistemaActual(media.matches ? 'dark' : 'light');
+    onChange();
+    media.addEventListener('change', onChange);
+    return () => media.removeEventListener('change', onChange);
   }, []);
 
   useEffect(() => {
@@ -110,8 +147,11 @@ export function UiProvider({ children }) {
       online,
       origen,
       setOrigen,
+      tema,
+      temaResuelto,
+      setTema,
     }),
-    [toast, mostrarAviso, health, consultarSalud, degradado, baseCaida, servicioCaido, mongoCaido, online, origen, setOrigen],
+    [toast, mostrarAviso, health, consultarSalud, degradado, baseCaida, servicioCaido, mongoCaido, online, origen, setOrigen, tema, temaResuelto, setTema],
   );
 
   return <UiContext.Provider value={value}>{children}</UiContext.Provider>;

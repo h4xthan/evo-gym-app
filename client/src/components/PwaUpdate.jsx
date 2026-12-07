@@ -23,11 +23,9 @@ export default function PwaUpdate() {
   if (!needRefresh && !offlineReady) return null;
 
   return (
-    <div className="pwa-toast" role="status">
+    <div className="pwa-toast" role="status" aria-live="polite">
       <span>
-        {needRefresh
-          ? 'Hay una nueva versión de EVO disponible.'
-          : 'EVO está lista para usarse sin conexión.'}
+        {needRefresh ? 'Nueva versión disponible.' : 'EVO lista sin conexión.'}
       </span>
       {needRefresh && (
         <button type="button" className="btn btn--primary btn--sm" onClick={() => updateSW?.(true)}>

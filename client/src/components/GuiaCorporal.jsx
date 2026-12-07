@@ -41,7 +41,7 @@ function colorDe(valores = {}) {
   const entries = Object.entries(valores);
   if (!entries.length) return null;
   const [sensacion] = entries.sort((a, b) => Number(b[1]) - Number(a[1]))[0];
-  return SENSACIONES.find((s) => s.id === sensacion)?.color || '#AFFA01';
+  return SENSACIONES.find((s) => s.id === sensacion)?.color || 'var(--accent)';
 }
 
 function Silueta({ vista }) {
@@ -170,7 +170,7 @@ export default function GuiaCorporal({ ejercicio, ficha }) {
           <svg viewBox="0 0 200 290" role="img" aria-label={`Mapa corporal de ${vista}`}>
             <Silueta vista={vista} />
             {ZONAS_CUERPO.filter((z) => z.vistas[vista]).map((zona) => {
-              const color = colorDe(selecciones[zona.id]) || '#242424';
+              const color = colorDe(selecciones[zona.id]) || 'var(--surface)';
               return zona.vistas[vista].map((d, i) => (
                 <Zona
                   key={`${zona.id}-${i}`}

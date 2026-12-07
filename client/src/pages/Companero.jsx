@@ -144,7 +144,7 @@ export default function Companero() {
               <div className="row between">
                 <div>
                   <div className="exercise-row__name">{s.nombre}</div>
-                  <div className="tiny mt-8" style={{ color: '#8b8b8b' }}>
+                  <div className="tiny mt-8 muted" style={{}}>
                     {s.meta_semanal} sesiones/semana · {s.nivel}
                   </div>
                 </div>
@@ -197,7 +197,7 @@ export default function Companero() {
                 <span style={{ textAlign: 'right' }}>{meta?.su_semana}/{meta?.su_meta}</span>
               </div>
             </div>
-            <p className="tiny mt-12" style={{ color: '#8c8c8c' }}>
+            <p className="tiny mt-8 muted" style={{}}>
               Racha actual: tú {meta?.mi_racha || 0} · {primerNombre(pareja.nombre)} {meta?.su_racha || 0} semanas
             </p>
             <Origen tidb={['rachas', 'parejas_responsabilidad']} />
@@ -236,7 +236,7 @@ export default function Companero() {
               </div>
             )}
             {mongoCaido && (
-              <p className="tiny mt-12" style={{ color: '#9a9a9a' }}>
+              <p className="tiny mt-12 muted" style={{}}>
                 Los mensajes no están disponibles temporalmente.
               </p>
             )}
@@ -251,7 +251,7 @@ export default function Companero() {
                   <span className="dot" />
                   <div>
                     <div>{a.texto}</div>
-                    <div className="tiny" style={{ color: '#7f7f7f', marginTop: 2 }}>
+                    <div className="tiny muted" style={{ marginTop: 2 }}>
                       {fechaCorta(a.fecha)}
                     </div>
                   </div>
